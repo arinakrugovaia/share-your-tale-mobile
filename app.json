@@ -18,18 +18,16 @@
       "output": "single"
     },
     "plugins": [
-      [
-        "expo-splash-screen"
-      ],
+      ["expo-splash-screen"],
       [
         "expo-font",
         {
-          "fonts": {
-            "Outfit-Regular": "./src/shared/assets/fonts/Outfit-Regular.ttf",
-            "Outfit-Medium": "./src/shared/assets/fonts/Outfit-Medium.ttf",
-            "Outfit-SemiBold": "./src/shared/assets/fonts/Outfit-SemiBold.ttf",
-            "Nokwy-Regular": "./src/shared/assets/fonts/Nokwy-Regular.ttf"
-          }
+          "fonts": [
+            "./src/shared/assets/fonts/Outfit-Regular.ttf",
+            "./src/shared/assets/fonts/Outfit-Medium.ttf",
+            "./src/shared/assets/fonts/Outfit-SemiBold.ttf",
+            "./src/shared/assets/fonts/Nokwy-Regular.ttf"
+          ]
         }
       ],
       "expo-image",
