@@ -1,5 +1,5 @@
 {
-  "name": "share-your-tales-app",
+  "name": "share-your-tale-app",
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",
@@ -36,9 +36,11 @@
     "expo-system-ui": "~55.0.16",
     "expo-web-browser": "~55.0.14",
     "graphql": "^16.13.2",
+    "i18next": "^26.0.8",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-hook-form": "^7.74.0",
+    "react-i18next": "^17.0.6",
     "react-native": "0.83.6",
     "react-native-bootsplash": "^6.3.10",
     "react-native-gesture-handler": "~2.30.0",

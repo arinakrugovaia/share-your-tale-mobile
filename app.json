@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "share-your-tales-app",
-    "slug": "share-your-tales-app",
+    "name": "share-your-tale-app",
+    "slug": "share-your-tale-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "shareyourtalesapp",
+    "scheme": "shareyourtaleapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
