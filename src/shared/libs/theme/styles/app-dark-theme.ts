@@ -69,6 +69,16 @@ export const APP_DARK_COLOR_THEME: AppColorTheme = {
       pressed: APP_COLOR.green[100],
       disabled: APP_COLOR.grayscale[500],
     },
+    icon: {
+      initial: APP_COLOR.grayscale[600],
+      pressed: APP_COLOR.accent[100],
+      disabled: APP_COLOR.grayscale[600],
+    },
+    iconAccent: {
+      initial: APP_COLOR.accent[100],
+      pressed: APP_COLOR.grayscale[800],
+      disabled: APP_COLOR.grayscale[800],
+    },
     negativeUniversal: APP_COLOR.red[100],
   },
 }

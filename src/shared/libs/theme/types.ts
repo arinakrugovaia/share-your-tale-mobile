@@ -66,6 +66,16 @@ export interface AppColorTheme {
       pressed: string
       disabled: string
     }
+    icon: {
+      initial: string
+      pressed: string
+      disabled: string
+    }
+    iconAccent: {
+      initial: string
+      pressed: string
+      disabled: string
+    }
     negativeUniversal: string
   }
 }

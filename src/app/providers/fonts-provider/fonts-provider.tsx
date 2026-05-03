@@ -1,11 +1,11 @@
 import { ReactNode } from 'react'
 import { useFonts } from 'expo-font'
 
-type FontsProvider = {
+type FontsProviderProps = {
   children: ReactNode
 }
 
-export function FontsProvider({ children }: FontsProvider) {
+export function FontsProvider({ children }: FontsProviderProps) {
   const [loaded] = useFonts({
     'Outfit-Regular': require('@shared/assets/fonts/outfit/Outfit-Regular.ttf'),
     'Outfit-Medium': require('@shared/assets/fonts/outfit/Outfit-Medium.ttf'),
