@@ -76,6 +76,10 @@ export interface AppColorTheme {
       pressed: string
       disabled: string
     }
+    tab: {
+      initial: string
+      active: string
+    }
     negativeUniversal: string
   }
 }
