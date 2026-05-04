@@ -21,7 +21,6 @@ type StyleProps = {
 export const getStyles = ({ theme, variant, size, state }: StyleProps) => {
   const variantStyles = getVariantStyles(theme)
   const sizeStyles = getSizeStyles()
-  const commonStyles = getCommonStyles()
 
   const variantStyle = variantStyles[variant]
 
@@ -35,20 +34,18 @@ export const getStyles = ({ theme, variant, size, state }: StyleProps) => {
   }
 }
 
-const getCommonStyles = () => {
-  return StyleSheet.create({
-    root: {
-      justifyContent: 'center',
-      backgroundColor: 'transparent',
-    },
-    view: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: APP_SPACING[8],
-    },
-  })
-}
+const commonStyles = StyleSheet.create({
+  root: {
+    justifyContent: 'center',
+    backgroundColor: 'transparent',
+  },
+  view: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: APP_SPACING[8],
+  },
+})
 
 const getVariantStyles = (theme: AppTheme) => {
   const isLight = theme.id === APP_LIGHT_THEME_ID

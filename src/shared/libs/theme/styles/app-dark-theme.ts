@@ -28,7 +28,7 @@ export const APP_DARK_COLOR_THEME: AppColorTheme = {
     default: APP_COLOR.grayscale[500],
     accent: APP_COLOR.grayscale[0],
     disabled: APP_COLOR.grayscale[600],
-    positive: APP_COLOR.accent[200],
+    positive: APP_COLOR.accent[100],
     negative: APP_COLOR.red[100],
     underline: APP_COLOR.accent[100],
   },

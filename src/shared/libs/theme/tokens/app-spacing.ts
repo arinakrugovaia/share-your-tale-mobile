@@ -1,4 +1,5 @@
 export const APP_SPACING = {
+  2: 2,
   4: 4,
   8: 8,
   12: 12,
