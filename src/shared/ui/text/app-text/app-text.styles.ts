@@ -12,7 +12,7 @@ export const getStyles = ({ theme, variant, color }: StyleProps) => {
   return StyleSheet.create({
     textStyles: {
       color: color || theme.color.text.primary,
-      ...TYPOGRAPHY[variant ?? 'p2Medium16_16'],
+      ...TYPOGRAPHY[variant ?? 'p2Medium16_22'],
     },
   })
 }

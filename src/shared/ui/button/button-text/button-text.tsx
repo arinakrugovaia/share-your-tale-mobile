@@ -62,7 +62,7 @@ export function ButtonText({
           <AppText
             text={text}
             color={contentColor}
-            variant={size === 'base' ? 'p2Medium16_16' : 'p4Regular18_18'}
+            variant={size === 'base' ? 'p2Medium16_22' : 'p4Regular18_24'}
           />
 
           {rightSlot?.(contentColor)}

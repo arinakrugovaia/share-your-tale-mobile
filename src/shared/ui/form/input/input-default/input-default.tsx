@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 import { TextInputProps } from 'react-native'
 import { useInput } from '../model/use-input'
 import { useAppTheme } from '@shared/libs/theme'
-import { InputCore } from '@shared/ui/form/input-core'
+import { InputCore } from '@shared/ui/form/input/input-core'
 import { AppText } from '@shared/ui/text/app-text'
 import { getStyles } from './input-default.styles'
 
@@ -51,7 +51,7 @@ export function InputDefault({
       {...inputProps}
       label={
         label && (
-          <AppText style={labelStyles} text={label} variant="h5Semibold14_14" />
+          <AppText style={labelStyles} text={label} variant="h5Semibold14_20" />
         )
       }
       helperText={
@@ -59,7 +59,7 @@ export function InputDefault({
           <AppText
             style={textStyles}
             text={helperText}
-            variant="p6Regular14_14"
+            variant="p6Regular14_20"
           />
         )
       }

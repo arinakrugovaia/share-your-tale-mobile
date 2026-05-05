@@ -75,7 +75,7 @@ export function ButtonDefault({
         ) : (
           <>
             {leftSlot?.(slotColor)}
-            <AppText text={text} variant="p2Medium16_16" style={textStyles} />
+            <AppText text={text} variant="p2Medium16_22" style={textStyles} />
             {rightSlot?.(slotColor)}
           </>
         )}

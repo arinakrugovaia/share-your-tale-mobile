@@ -1,4 +1,7 @@
-import { InputDefault, InputDefaultProps } from '@shared/ui/form/input-default'
+import {
+  InputDefault,
+  InputDefaultProps,
+} from '@shared/ui/form/input/input-default'
 import { CheckIcon } from '@shared/assets/icons'
 
 type InputEmailProps = Omit<

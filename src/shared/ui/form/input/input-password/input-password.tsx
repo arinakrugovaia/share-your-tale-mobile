@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { InputDefault, InputDefaultProps } from '@shared/ui/form/input-default'
+import {
+  InputDefault,
+  InputDefaultProps,
+} from '@shared/ui/form/input/input-default'
 import { ButtonCore } from '@shared/ui/button/button-core'
 import { EyeClosedIcon, EyeOpenedIcon } from '@shared/assets/icons'
 

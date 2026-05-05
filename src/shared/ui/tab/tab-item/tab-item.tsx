@@ -16,7 +16,7 @@ export function TabItem({ label, active, onPress }: TabItemProps) {
   return (
     <Pressable style={rootStyles} onPress={onPress}>
       <View>
-        <AppText style={textStyles} text={label} variant="p4Regular18_18" />
+        <AppText style={textStyles} text={label} variant="p4Regular18_24" />
       </View>
     </Pressable>
   )
