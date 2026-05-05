@@ -28,12 +28,12 @@ export const getStyles = ({ theme, size }: StyleProps) => {
       height: currentSize.container,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: theme.color.background.secondary,
+      backgroundColor: theme.color.surface.default,
     },
     fallbackIcon: {
       width: currentSize.icon,
       height: currentSize.icon,
-      color: theme.color.icon.initial,
+      color: theme.color.surface.secondary,
     },
   })
 }

@@ -2,7 +2,7 @@ import Svg, { Path, SvgProps } from 'react-native-svg'
 import * as React from 'react'
 
 export const CameraIcon = (props: SvgProps) => (
-  <Svg width={24} height={24} fill="none" viewBox="0 0 24 24" {...props}>
+  <Svg width={24} height={24} fill="none" viewBox="0 0 22 22" {...props}>
     <Path d="M11 8.25a3.437 3.437 0 1 0 0 6.875 3.437 3.437 0 0 0 0-6.875Z" />
     <Path
       fillRule="evenodd"

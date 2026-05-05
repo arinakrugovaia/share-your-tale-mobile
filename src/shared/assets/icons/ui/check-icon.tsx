@@ -6,7 +6,7 @@ export const CheckIcon = (props: SvgProps) => (
     <Path
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth={1.5}
+      strokeWidth={2}
       d="m3 13.5 6.75 6.75L21 4.5"
     />
   </Svg>

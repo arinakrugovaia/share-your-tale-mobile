@@ -82,6 +82,10 @@ export interface AppColorTheme {
     }
     negativeUniversal: string
   }
+  surface: {
+    default: string
+    secondary: string
+  }
 }
 
 export type AppThemeId = 'app-light-theme' | 'app-dark-theme'

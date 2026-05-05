@@ -85,4 +85,8 @@ export const APP_LIGHT_COLOR_THEME: AppColorTheme = {
     },
     negativeUniversal: APP_COLOR.red[100],
   },
+  surface: {
+    default: APP_COLOR.grayscale[200],
+    secondary: APP_COLOR.grayscale[400],
+  },
 }
