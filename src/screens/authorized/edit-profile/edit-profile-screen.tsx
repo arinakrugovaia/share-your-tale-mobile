@@ -1,9 +1,9 @@
 import { Text, View } from 'react-native'
 
-export function ProfileScreen() {
+export function EditProfileScreen() {
   return (
     <View>
-      <Text>Profile</Text>
+      <Text>Edit Profile</Text>
     </View>
   )
 }
