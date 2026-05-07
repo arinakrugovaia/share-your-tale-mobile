@@ -11,6 +11,7 @@ export const getBottomTabOptions = (
     height: 100,
     backgroundColor: theme.color.background.primary,
     borderColor: 'transparent',
+    elevation: 0,
   },
   tabBarLabelStyle: {
     ...TYPOGRAPHY.c1Regular12_16,
