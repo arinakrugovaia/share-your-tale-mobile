@@ -1,14 +1,12 @@
 import '@shared/libs/i18n'
-import { FontsProvider, ThemeProvider } from '@app/providers'
 import { RootNavigator } from '@app/navigation'
+import { AppProviders } from '@app/providers'
 
 function App() {
   return (
-    <FontsProvider>
-      <ThemeProvider>
-        <RootNavigator />
-      </ThemeProvider>
-    </FontsProvider>
+    <AppProviders>
+      <RootNavigator />
+    </AppProviders>
   )
 }
 
