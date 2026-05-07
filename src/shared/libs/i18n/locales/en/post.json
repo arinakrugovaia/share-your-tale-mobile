@@ -1,0 +1,12 @@
+{
+  "createPost": "Create Post",
+  "title": "Title",
+  "body": "Post",
+  "titlePlaceholder": "Enter title of post",
+  "postPlaceholder": "Enter your post",
+  "publish": "Publish",
+  "uploadPhoto": "Upload your photo here",
+  "titleRequired": "Title is required",
+  "postRequired": "Post is required",
+  "postTooLong": "Post is too long. Maximum length is 500 characters"
+}

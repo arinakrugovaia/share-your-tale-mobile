@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "share-your-tales-app",
-    "slug": "share-your-tales-app",
+    "name": "share-your-tale-app",
+    "slug": "share-your-tale-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "shareyourtalesapp",
+    "scheme": "shareyourtaleapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -19,7 +19,17 @@
     },
     "plugins": [
       ["expo-splash-screen"],
-      "expo-font",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./src/shared/assets/fonts/Outfit-Regular.ttf",
+            "./src/shared/assets/fonts/Outfit-Medium.ttf",
+            "./src/shared/assets/fonts/Outfit-SemiBold.ttf",
+            "./src/shared/assets/fonts/Nokwy-Regular.ttf"
+          ]
+        }
+      ],
       "expo-image",
       "expo-web-browser",
       "react-native-bootsplash"

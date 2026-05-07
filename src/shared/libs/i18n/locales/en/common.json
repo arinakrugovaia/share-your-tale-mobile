@@ -1,0 +1,16 @@
+{
+  "app": "Share your tale",
+  "greeting": "Hello, {{name}}!",
+  "tabMain": "Main",
+  "tabFavorites": "Favorites",
+  "tabMyPosts": "My posts",
+  "filterNew": "New",
+  "filterTop": "Top",
+  "profile": "Profile",
+  "exit": "Exit",
+  "lightTheme": "Light theme",
+  "nightTheme": "Night theme",
+  "oops": "Oops",
+  "noFavorites": "You haven't added anything to your favorites yet",
+  "noPosts": "You haven't posted any posts yet"
+}

@@ -1,10 +1,16 @@
 import { Text, View } from 'react-native'
+import '@shared/libs/i18n'
+import { FontsProvider, ThemeProvider } from '@app/providers'
 
 function App() {
   return (
-    <View>
-      <Text>Share your tales</Text>
-    </View>
+    <FontsProvider>
+      <ThemeProvider>
+        <View>
+          <Text>Share your tale</Text>
+        </View>
+      </ThemeProvider>
+    </FontsProvider>
   )
 }
 
