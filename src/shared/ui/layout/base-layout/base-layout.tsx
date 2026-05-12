@@ -25,11 +25,16 @@ export function BaseLayout({
   const { theme } = useAppTheme()
   const { root } = getStyles({ theme })
 
+  if (backgroundImage)
+    return (
+      <ImageBackground source={backgroundImage} style={[root, style]}>
+        {header}
+        {children}
+      </ImageBackground>
+    )
+
   return (
     <View style={[root, style]}>
-      {backgroundImage && (
-        <ImageBackground source={backgroundImage} style={[root, style]} />
-      )}
       {header}
       {children}
     </View>

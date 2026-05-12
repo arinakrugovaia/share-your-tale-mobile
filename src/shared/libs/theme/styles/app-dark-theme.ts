@@ -88,5 +88,6 @@ export const APP_DARK_COLOR_THEME: AppColorTheme = {
   surface: {
     default: APP_COLOR.grayscale[600],
     secondary: APP_COLOR.grayscale[800],
+    accent: APP_COLOR.accent[100],
   },
 }

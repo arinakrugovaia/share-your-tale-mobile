@@ -32,7 +32,6 @@
       ],
       "expo-image",
       "expo-web-browser",
-      "react-native-bootsplash",
       "expo-secure-store"
     ],
     "experiments": {

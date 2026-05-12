@@ -85,6 +85,7 @@ export interface AppColorTheme {
   surface: {
     default: string
     secondary: string
+    accent: string
   }
 }
 
