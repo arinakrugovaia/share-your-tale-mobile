@@ -5,28 +5,28 @@ export const apolloCache = new InMemoryCache({
     Query: {
       fields: {
         posts: {
-          keyArgs: [['input', 'type']],
+          keyArgs: ['input', ['type']],
 
           merge: (existing, incoming) => {
-            const unique = new Map()
-
-            const existingData = existing?.data ?? []
-
-            const incomingData = incoming?.data ?? []
-
-            const merged = [...existingData, ...incomingData]
-
-            for (const item of merged) {
-              unique.set(item.id, item)
+            if (!existing) {
+              return incoming
             }
 
             return {
               ...incoming,
-              data: Array.from(unique.values()),
+
+              data: [...(existing.data ?? []), ...(incoming.data ?? [])],
             }
           },
         },
       },
+    },
+    PostModel: {
+      keyFields: ['id'],
+    },
+
+    UserModel: {
+      keyFields: ['id'],
     },
   },
 })
