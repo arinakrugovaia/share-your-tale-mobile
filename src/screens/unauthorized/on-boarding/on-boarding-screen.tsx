@@ -33,7 +33,7 @@ export function OnBoardingScreen({ navigation }: OnBoardingScreenProps) {
             />
             <ButtonText
               text={t('auth:login')}
-              onPress={() => navigation.navigate(ROUTES.UNAUTHORIZED.SIGN_IN)}
+              onPress={() => navigation.replace(ROUTES.UNAUTHORIZED.SIGN_IN)}
               variant="accent"
               underlined
             />
@@ -41,7 +41,7 @@ export function OnBoardingScreen({ navigation }: OnBoardingScreenProps) {
 
           <ButtonDefault
             text={t('auth:createAccount')}
-            onPress={() => navigation.navigate(ROUTES.UNAUTHORIZED.SIGN_UP)}
+            onPress={() => navigation.replace(ROUTES.UNAUTHORIZED.SIGN_UP)}
             variant="secondary"
             size="large"
           />

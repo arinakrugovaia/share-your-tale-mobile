@@ -3,6 +3,7 @@ import {
   InputDefaultProps,
 } from '@shared/ui/form/input/input-default'
 import { CheckIcon } from '@shared/assets/icons'
+import { useTranslation } from 'react-i18next'
 
 type InputEmailProps = Omit<
   InputDefaultProps,
@@ -15,13 +16,15 @@ export function InputEmail({
   success,
   ...inputProps
 }: InputEmailProps) {
+  const { t } = useTranslation('auth')
+
   return (
     <InputDefault
       {...inputProps}
       value={value}
       onChangeText={onChangeText}
       success={success}
-      label="Email"
+      label={t('email')}
       rightSlot={
         success
           ? (color) => <CheckIcon stroke={color} width={20} height={20} />

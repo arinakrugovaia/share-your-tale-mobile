@@ -6,12 +6,7 @@ export const useSignInSchema = () => {
 
   const signInSchema = z.object({
     email: z.email(t('invalidEmail')).min(1, t('emailRequired')),
-    password: z
-      .string()
-      .min(5, t('passwordMin'))
-      .regex(/[a-z]/, t('passwordLowercase'))
-      .regex(/[A-Z]/, t('passwordUppercase'))
-      .regex(/[^a-zA-Z0-9]/, t('passwordSymbol')),
+    password: z.string().min(1, t('passwordRequired')).min(8, t('passwordMin')),
   })
 
   return { signInSchema }

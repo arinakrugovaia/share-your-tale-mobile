@@ -35,7 +35,7 @@ export function SignInScreen({ navigation }: SignInScreenProps) {
             <SignInForm
               onSubmit={({ email, password }) => signIn(email, password)}
               onRegisterPress={() =>
-                navigation.navigate(ROUTES.UNAUTHORIZED.SIGN_UP)
+                navigation.replace(ROUTES.UNAUTHORIZED.SIGN_UP)
               }
             />
           </ScrollView>

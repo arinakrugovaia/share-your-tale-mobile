@@ -1,4 +1,4 @@
-import { useSignInSchema } from '@features/auth/sign-in/model/use-sign-in-schema'
+import { useSignInSchema } from '@features/auth'
 import { z } from 'zod'
 
 export type SignInFormValues = z.infer<

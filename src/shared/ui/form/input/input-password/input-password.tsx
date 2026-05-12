@@ -5,17 +5,20 @@ import {
 } from '@shared/ui/form/input/input-default'
 import { ButtonCore } from '@shared/ui/button/button-core'
 import { EyeClosedIcon, EyeOpenedIcon } from '@shared/assets/icons'
+import { useTranslation } from 'react-i18next'
 
 type InputPasswordProps = Omit<
   InputDefaultProps,
   'rightSlot' | 'leftSlot' | 'label'
->
+> & { isConfirm?: boolean }
 
 export function InputPassword({
   value,
   onChangeText,
+  isConfirm = false,
   ...inputProps
 }: InputPasswordProps) {
+  const { t } = useTranslation('auth')
   const [isSecure, setIsSecure] = useState(true)
 
   return (
@@ -23,7 +26,7 @@ export function InputPassword({
       {...inputProps}
       value={value}
       onChangeText={onChangeText}
-      label="Password"
+      label={isConfirm ? t('confirmPassword') : t('password')}
       secureTextEntry={isSecure}
       rightSlot={(color) => (
         <ButtonCore
