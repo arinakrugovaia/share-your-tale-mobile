@@ -1,0 +1,12 @@
+query MyPosts($input: FindMyPostsRequest!) {
+  myPosts(input: $input) {
+    data {
+      ...Post
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}

@@ -1,0 +1,16 @@
+mutation EditProfile($input: EditProfileRequest!) {
+  userEditProfile(input: $input) {
+    user {
+      ...User
+    }
+    problem {
+      __typename
+      ... on EmailAlreadyUsedProblem {
+        message
+      }
+      ... on PhoneAlreadyUsedProblem {
+        message
+      }
+    }
+  }
+}
