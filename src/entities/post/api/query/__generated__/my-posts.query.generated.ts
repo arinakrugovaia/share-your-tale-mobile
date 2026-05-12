@@ -16,17 +16,19 @@ export type MyPostsQueryVariables = Exact<{
 export type MyPostsQuery = {
   myPosts: {
     __typename: 'FindMyPostsPaginationResponse'
-    data: {
-      __typename: 'PostModel'
-      id: string
-      title: string
-      description: string
-      mediaUrl: string
-      createdAt: string
-      updatedAt: string
-      likesCount: number
-      isLiked: boolean
-    }[] | null
+    data:
+      | {
+          __typename: 'PostModel'
+          id: string
+          title: string
+          description: string
+          mediaUrl: string
+          createdAt: string
+          updatedAt: string
+          likesCount: number
+          isLiked: boolean
+        }[]
+      | null
     pageInfo: {
       __typename: 'PageAfterCursorInfo'
       afterCursor: string | null

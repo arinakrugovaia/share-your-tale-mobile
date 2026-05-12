@@ -16,25 +16,27 @@ export type FavoritePostsQueryVariables = Exact<{
 export type FavoritePostsQuery = {
   favouritePosts: {
     __typename: 'FindFavouritePostsPaginationResponse'
-    data: {
-      __typename: 'PostModel'
-      id: string
-      title: string
-      description: string
-      mediaUrl: string
-      createdAt: string
-      updatedAt: string
-      likesCount: number
-      isLiked: boolean
-      author: {
-        __typename: 'UserModel'
-        id: string
-        firstName: string | null
-        lastName: string | null
-        email: string
-        avatarUrl: string | null
-      }
-    }[] | null
+    data:
+      | {
+          __typename: 'PostModel'
+          id: string
+          title: string
+          description: string
+          mediaUrl: string
+          createdAt: string
+          updatedAt: string
+          likesCount: number
+          isLiked: boolean
+          author: {
+            __typename: 'UserModel'
+            id: string
+            firstName: string | null
+            lastName: string | null
+            email: string
+            avatarUrl: string | null
+          }
+        }[]
+      | null
     pageInfo: {
       __typename: 'PageAfterCursorInfo'
       afterCursor: string | null
