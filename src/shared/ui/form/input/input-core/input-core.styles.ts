@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native'
 
 export const getStyles = () => {
   return {
+    input: { flex: 1 },
     rightSlotStyles: slotStyles.rightSlot,
     leftSlotStyles: slotStyles.leftSlot,
   }

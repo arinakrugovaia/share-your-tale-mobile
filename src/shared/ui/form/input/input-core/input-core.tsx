@@ -30,7 +30,7 @@ export function InputCore({
   state,
   ...inputProps
 }: InputCoreProps) {
-  const { leftSlotStyles, rightSlotStyles } = getStyles()
+  const { leftSlotStyles, rightSlotStyles, input } = getStyles()
 
   return (
     <View>
@@ -39,7 +39,7 @@ export function InputCore({
       <View style={containerStyle}>
         {leftSlot && <View style={leftSlotStyles}>{leftSlot}</View>}
 
-        <TextInput {...inputProps} style={inputStyle} />
+        <TextInput {...inputProps} style={[input, inputStyle]} />
 
         {rightSlot && <View style={rightSlotStyles}>{rightSlot}</View>}
       </View>
