@@ -2,12 +2,14 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { SignUpFormValues, useSignUpSchema } from '@features/auth'
+import { useAppTheme } from '@shared/libs/theme'
 import { InputEmail } from '@shared/ui/form/input/input-email'
 import { InputPassword } from '@shared/ui/form/input/input-password'
 import { AppText } from '@shared/ui/text/app-text'
 import { ButtonText } from '@shared/ui/button/button-text'
 import { ButtonDefault } from '@shared/ui/button/button-default'
+import { SignUpFormValues } from '../../types/types'
+import { useSignUpSchema } from '../../model/use-sign-up-schema'
 import { getStyles } from './sign-up-form.styles'
 
 type SignUpFormProps = {
@@ -17,12 +19,15 @@ type SignUpFormProps = {
 
 export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
   const { t } = useTranslation('auth')
+  const { theme } = useAppTheme()
   const { signUpSchema } = useSignUpSchema()
   const { root, fields, loginContainer } = getStyles()
 
   const {
     control,
     handleSubmit,
+    clearErrors,
+    setError,
     formState: { isValid, isSubmitting, errors },
   } = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
@@ -34,6 +39,16 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
     mode: 'onTouched',
   })
 
+  const submit = async (data: SignUpFormValues) => {
+    try {
+      await onSubmit(data)
+    } catch (error) {
+      setError('root', {
+        message: error instanceof Error ? error.message : t('unknownError'),
+      })
+    }
+  }
+
   return (
     <View style={root}>
       <View style={fields}>
@@ -42,8 +57,12 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
           control={control}
           render={({ field }) => (
             <InputEmail
-              {...field}
-              onChangeText={field.onChange}
+              value={field.value}
+              onBlur={field.onBlur}
+              onChangeText={(text) => {
+                clearErrors('root')
+                field.onChange(text)
+              }}
               error={!!errors.email?.message}
               helperText={errors.email?.message}
             />
@@ -55,8 +74,12 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
           control={control}
           render={({ field }) => (
             <InputPassword
-              {...field}
-              onChangeText={field.onChange}
+              value={field.value}
+              onBlur={field.onBlur}
+              onChangeText={(text) => {
+                clearErrors('root')
+                field.onChange(text)
+              }}
               error={!!errors.password?.message}
               helperText={errors.password?.message}
             />
@@ -68,14 +91,26 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
           control={control}
           render={({ field }) => (
             <InputPassword
-              {...field}
+              value={field.value}
+              onBlur={field.onBlur}
+              onChangeText={(text) => {
+                clearErrors('root')
+                field.onChange(text)
+              }}
               isConfirm
-              onChangeText={field.onChange}
-              error={!!errors.password?.message}
-              helperText={errors.password?.message}
+              error={!!errors.passwordConfirm?.message}
+              helperText={errors.passwordConfirm?.message}
             />
           )}
         />
+
+        {errors.root?.message && (
+          <AppText
+            text={errors.root?.message}
+            variant="p5Regular16_22"
+            color={theme.color.text.negative}
+          />
+        )}
       </View>
 
       <View>
@@ -93,7 +128,7 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
           disabled={!isValid}
           loading={isSubmitting}
           text={t('continue')}
-          onPress={handleSubmit(onSubmit)}
+          onPress={handleSubmit(submit)}
           size="large"
         />
       </View>

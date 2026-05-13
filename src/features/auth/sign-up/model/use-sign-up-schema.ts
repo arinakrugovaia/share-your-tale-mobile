@@ -16,10 +16,17 @@ export const useSignUpSchema = () => {
         .regex(/[^a-zA-Z0-9]/, t('passwordSymbol')),
       passwordConfirm: z.string().min(1, t('confirmPasswordRequired')),
     })
-    .refine((data) => data.password === data.passwordConfirm, {
-      message: t('passwordMatch'),
-      path: ['passwordConfirm'],
-    })
+    .refine(
+      (data) => {
+        if (!data.passwordConfirm) return true
+
+        return data.password === data.passwordConfirm
+      },
+      {
+        message: t('passwordMatch'),
+        path: ['passwordConfirm'],
+      },
+    )
 
   return { signUpSchema }
 }

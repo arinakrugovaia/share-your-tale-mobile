@@ -22,7 +22,13 @@ export const useSignUp = () => {
       },
     })
 
-    const token = data?.userSignUp.token
+    const response = data?.userSignUp
+
+    if (response?.problem) {
+      throw new Error(response.problem.message)
+    }
+
+    const token = response?.token
     if (token) setToken(token)
   }
 
