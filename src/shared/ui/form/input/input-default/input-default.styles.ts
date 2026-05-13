@@ -37,7 +37,7 @@ const getCommonStyles = (theme: AppTheme) => {
     },
 
     input: {
-      flex: 1,
+      height: '100%',
     },
 
     label: {

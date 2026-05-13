@@ -16,7 +16,7 @@ export const getStyles = ({ theme, angle, direction }: StyleProps) => {
 
   return StyleSheet.create({
     root: {
-      alignSelf: 'flex-start',
+      alignSelf: 'center',
       paddingVertical: APP_SPACING[12],
       paddingHorizontal: APP_SPACING[20],
       backgroundColor: theme.color.surface.accent,

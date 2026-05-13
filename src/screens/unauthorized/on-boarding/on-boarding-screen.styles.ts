@@ -9,6 +9,7 @@ export const getStyles = () => {
       justifyContent: 'space-between',
     },
     shareLabel: {
+      alignSelf: 'flex-start',
       marginLeft: APP_SPACING[20],
     },
     label: {
@@ -19,7 +20,7 @@ export const getStyles = () => {
     signInContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       gap: APP_SPACING[8],
       marginBottom: APP_SPACING[24],
     },

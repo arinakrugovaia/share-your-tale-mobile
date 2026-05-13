@@ -2,7 +2,7 @@ import Svg, { Path, SvgProps } from 'react-native-svg'
 import * as React from 'react'
 
 export const CircleCheckIcon = (props: SvgProps) => (
-  <Svg width={24} height={24} fill="none" viewBox="0 0 24 24" {...props}>
+  <Svg width={24} height={24} fill="none" viewBox="0 0 18 18" {...props}>
     <Path
       stroke="#B8DE64"
       strokeLinecap="round"
