@@ -10,9 +10,9 @@ import { ExitIcon, MoonIcon, SunIcon, UserIcon } from '@shared/assets/icons'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { getStyles } from './drawer.styles'
 
-type AppDrawerProps = DrawerContentComponentProps
+type AppDrawerProps = DrawerContentComponentProps & { onLogout: () => void }
 
-export function AppDrawer({ navigation }: AppDrawerProps) {
+export function AppDrawer({ navigation, onLogout }: AppDrawerProps) {
   const { t } = useTranslation('common')
   const { theme, toggleTheme } = useAppTheme()
   const insets = useSafeAreaInsets()
@@ -50,7 +50,7 @@ export function AppDrawer({ navigation }: AppDrawerProps) {
         <ButtonText
           leftSlot={(color) => <ExitIcon fill={color} width={24} height={24} />}
           text={t('exit')}
-          onPress={() => {}}
+          onPress={onLogout}
           size="large"
         />
       </View>
