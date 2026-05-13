@@ -2,8 +2,8 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack'
 import {
   AuthorizedStackParamsList,
   UnauthorizedStackParamsList,
-} from '@shared/navigation/params'
-import { ROUTES } from '@shared/navigation/routes'
+} from './params'
+import { ROUTES } from './routes'
 
 export type SignInScreenProps = NativeStackScreenProps<
   UnauthorizedStackParamsList,

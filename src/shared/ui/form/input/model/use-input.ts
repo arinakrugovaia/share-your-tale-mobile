@@ -22,7 +22,7 @@ export const useInput = ({
     if (disabled) return 'disabled'
     if (error) return 'error'
     if (success) return 'success'
-    if (focused && value) return 'typing'
+    if (focused && value?.length) return 'typing'
     if (value) return 'filled'
     return 'initial'
   }
