@@ -1,0 +1,7 @@
+fragment UserPreview on UserModel {
+  id
+  firstName
+  lastName
+  email
+  avatarUrl
+}

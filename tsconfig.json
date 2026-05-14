@@ -11,7 +11,8 @@
       "@shared/*": ["shared/*"],
       "@widgets/*": ["widgets/*"]
     },
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "skipLibCheck": true
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["src"]
 }

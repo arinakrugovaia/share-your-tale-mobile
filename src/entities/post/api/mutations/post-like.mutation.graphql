@@ -1,0 +1,7 @@
+mutation LikePost($input: PostIdRequest!) {
+  postLike(input: $input) {
+    id
+    isLiked
+    likesCount
+  }
+}
