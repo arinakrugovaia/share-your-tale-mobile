@@ -1,5 +1,6 @@
-import { APP_BORDER_RADIUS, APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
 import { StyleSheet } from 'react-native'
+import { APP_BORDER_RADIUS, moderateScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -24,19 +25,19 @@ const common = StyleSheet.create({
   root: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: APP_SPACING[8],
+    gap: moderateScale(8),
   },
   outer: {
-    width: 20,
-    height: 20,
+    width: moderateScale(20),
+    height: moderateScale(20),
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
     borderRadius: APP_BORDER_RADIUS.full,
   },
   inner: {
-    width: 8,
-    height: 8,
+    width: moderateScale(8),
+    height: moderateScale(8),
     borderRadius: APP_BORDER_RADIUS.full,
   },
 })

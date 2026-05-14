@@ -1,5 +1,6 @@
 import { AppTheme } from '@shared/libs/theme'
 import { StyleSheet } from 'react-native'
+import { moderateScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -20,7 +21,7 @@ export const getStyles = ({ theme, active }: StyleProps) => {
 const commonStyles = StyleSheet.create({
   root: {
     flex: 1,
-    height: 48,
+    height: moderateScale(48),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

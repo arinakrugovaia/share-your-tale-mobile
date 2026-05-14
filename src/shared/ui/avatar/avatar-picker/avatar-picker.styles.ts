@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
-import { APP_BORDER_RADIUS, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
+import { APP_BORDER_RADIUS, moderateScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -14,8 +15,8 @@ export const getStyles = ({ theme }: StyleProps) => {
       position: 'absolute',
       right: 0,
       bottom: 0,
-      width: 38,
-      height: 38,
+      width: moderateScale(38),
+      height: moderateScale(38),
       justifyContent: 'center',
       alignItems: 'center',
       borderRadius: APP_BORDER_RADIUS.full,
@@ -23,8 +24,8 @@ export const getStyles = ({ theme }: StyleProps) => {
     },
     iconStyles: {
       color: theme.color.icon.contrast,
-      width: 22,
-      height: 22,
+      width: moderateScale(22),
+      height: moderateScale(22),
     },
   })
 }

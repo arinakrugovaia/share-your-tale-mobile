@@ -1,6 +1,7 @@
-import { APP_LIGHT_THEME_ID, APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { APP_LIGHT_THEME_ID, AppTheme } from '@shared/libs/theme'
 import { InputState } from '../model/types'
 import { StyleSheet } from 'react-native'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -30,10 +31,10 @@ const getCommonStyles = (theme: AppTheme) => {
     container: {
       flexDirection: 'row',
       alignItems: 'center',
-      height: 48,
+      height: moderateScale(48),
       width: '100%',
       borderBottomWidth: 1,
-      marginVertical: APP_SPACING[2],
+      marginVertical: verticalScale(2),
     },
 
     input: {
@@ -45,7 +46,7 @@ const getCommonStyles = (theme: AppTheme) => {
     },
 
     text: {
-      marginVertical: APP_SPACING[4],
+      marginVertical: verticalScale(4),
     },
   })
 }

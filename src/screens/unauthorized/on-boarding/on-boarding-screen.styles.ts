@@ -1,28 +1,28 @@
-import { APP_SPACING } from '@shared/libs/theme'
 import { StyleSheet } from 'react-native'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 export const getStyles = () => {
   return StyleSheet.create({
     root: {
-      paddingHorizontal: APP_SPACING[24],
-      paddingVertical: APP_SPACING[16],
+      paddingHorizontal: moderateScale(24),
+      paddingVertical: verticalScale(16),
       justifyContent: 'space-between',
     },
     shareLabel: {
       alignSelf: 'flex-start',
-      marginLeft: APP_SPACING[20],
+      marginLeft: moderateScale(20),
     },
     label: {
       alignItems: 'center',
       justifyContent: 'center',
-      marginTop: APP_SPACING[36],
+      marginTop: verticalScale(36),
     },
     signInContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'flex-start',
-      gap: APP_SPACING[8],
-      marginBottom: APP_SPACING[24],
+      gap: moderateScale(8),
+      marginBottom: verticalScale(24),
     },
   })
 }

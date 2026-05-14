@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native'
-import { APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
 import {
   TiltedLabelTextAngle,
   TiltedLabelTextDirection,
 } from './tilted-label-text'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -17,8 +18,8 @@ export const getStyles = ({ theme, angle, direction }: StyleProps) => {
   return StyleSheet.create({
     root: {
       alignSelf: 'center',
-      paddingVertical: APP_SPACING[12],
-      paddingHorizontal: APP_SPACING[20],
+      paddingVertical: verticalScale(12),
+      paddingHorizontal: moderateScale(20),
       backgroundColor: theme.color.surface.accent,
       transform: [
         {

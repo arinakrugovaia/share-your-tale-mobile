@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 type StyleProps = {
   paddingHorizontal?: number
@@ -17,8 +18,10 @@ export const getStyles = ({
     },
     container: {
       flex: 1,
-      paddingHorizontal: paddingHorizontal ?? 0,
-      paddingVertical: paddingVertical ?? 0,
+      paddingHorizontal: paddingHorizontal
+        ? moderateScale(paddingHorizontal)
+        : 0,
+      paddingVertical: paddingVertical ? verticalScale(paddingVertical) : 0,
       width: '100%',
       maxWidth: maxWidth ?? undefined,
       alignSelf: maxWidth ? 'center' : 'stretch',

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { APP_SPACING } from '@shared/libs/theme'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 export const getStyles = () => {
   return StyleSheet.create({
@@ -8,14 +8,14 @@ export const getStyles = () => {
       justifyContent: 'space-between',
     },
     fields: {
-      gap: APP_SPACING[16],
+      gap: moderateScale(16),
     },
     registerContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'flex-start',
-      gap: APP_SPACING[8],
-      marginBottom: APP_SPACING[24],
+      gap: moderateScale(8),
+      marginBottom: verticalScale(24),
     },
   })
 }

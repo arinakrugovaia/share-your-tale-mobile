@@ -1,9 +1,5 @@
-import {
-  APP_BORDER_RADIUS,
-  APP_LIGHT_THEME_ID,
-  APP_SPACING,
-  AppTheme,
-} from '@shared/libs/theme'
+import { APP_LIGHT_THEME_ID, AppTheme } from '@shared/libs/theme'
+import { APP_BORDER_RADIUS, moderateScale } from '@shared/libs/styles'
 import {
   ButtonDefaultSize,
   ButtonDefaultState,
@@ -43,7 +39,7 @@ const commonStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: APP_SPACING[8],
+    gap: moderateScale(8),
   },
 })
 
@@ -132,9 +128,9 @@ const getSizeStyles = () => {
   const small = StyleSheet.create({
     root: {
       width: '100%',
-      maxWidth: 150,
-      minHeight: 44,
-      paddingHorizontal: APP_SPACING[16],
+      maxWidth: moderateScale(150),
+      minHeight: moderateScale(44),
+      paddingHorizontal: moderateScale(16),
       borderRadius: APP_BORDER_RADIUS.medium,
     },
   })
@@ -142,8 +138,8 @@ const getSizeStyles = () => {
   const medium = StyleSheet.create({
     root: {
       width: '100%',
-      minHeight: 44,
-      paddingHorizontal: APP_SPACING[16],
+      minHeight: moderateScale(44),
+      paddingHorizontal: moderateScale(16),
       borderRadius: APP_BORDER_RADIUS.medium,
     },
   })
@@ -151,8 +147,8 @@ const getSizeStyles = () => {
   const large = StyleSheet.create({
     root: {
       width: '100%',
-      minHeight: 56,
-      paddingHorizontal: APP_SPACING[16],
+      minHeight: moderateScale(56),
+      paddingHorizontal: moderateScale(16),
       borderRadius: APP_BORDER_RADIUS.large,
     },
   })

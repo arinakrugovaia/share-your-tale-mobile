@@ -1,6 +1,7 @@
-import { APP_BORDER_RADIUS, AppTheme } from '@shared/libs/theme'
-import { AvatarDefaultSize } from './avatar-default'
 import { StyleSheet } from 'react-native'
+import { AppTheme } from '@shared/libs/theme'
+import { APP_BORDER_RADIUS, moderateScale } from '@shared/libs/styles'
+import { AvatarDefaultSize } from './avatar-default'
 
 type StyleProps = {
   theme: AppTheme
@@ -12,8 +13,8 @@ export const getStyles = ({ theme, size }: StyleProps) => {
 
   return StyleSheet.create({
     rootStyles: {
-      width: currentSize.container,
-      height: currentSize.container,
+      width: moderateScale(currentSize.container),
+      height: moderateScale(currentSize.container),
       justifyContent: 'center',
       alignItems: 'center',
       overflow: 'hidden',
@@ -24,15 +25,15 @@ export const getStyles = ({ theme, size }: StyleProps) => {
       height: '100%',
     },
     fallbackRoot: {
-      width: currentSize.container,
-      height: currentSize.container,
+      width: moderateScale(currentSize.container),
+      height: moderateScale(currentSize.container),
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: theme.color.surface.default,
     },
     fallbackIcon: {
-      width: currentSize.icon,
-      height: currentSize.icon,
+      width: moderateScale(currentSize.icon),
+      height: moderateScale(currentSize.icon),
       color: theme.color.surface.secondary,
     },
   })

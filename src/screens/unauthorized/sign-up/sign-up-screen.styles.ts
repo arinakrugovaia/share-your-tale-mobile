@@ -1,17 +1,17 @@
 import { StyleSheet } from 'react-native'
-import { APP_SPACING } from '@shared/libs/theme'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 export const getStyles = () => {
   return StyleSheet.create({
     root: {
-      paddingHorizontal: APP_SPACING[24],
-      paddingVertical: APP_SPACING[16],
+      paddingHorizontal: moderateScale(24),
+      paddingVertical: verticalScale(16),
     },
     header: {
       flex: 1,
       justifyContent: 'flex-end',
-      gap: APP_SPACING[8],
-      marginBottom: APP_SPACING[40],
+      gap: moderateScale(8),
+      marginBottom: verticalScale(40),
     },
   })
 }

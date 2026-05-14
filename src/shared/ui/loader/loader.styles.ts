@@ -1,4 +1,5 @@
 import { LoaderSizeType } from './loader'
+import { moderateScale } from '@shared/libs/styles'
 
 type StyleProps = {
   size: LoaderSizeType
@@ -7,7 +8,10 @@ type StyleProps = {
 export const getStyles = ({ size }: StyleProps) => {
   const { width, height } = getSizeStyles(size)
 
-  return { width, height }
+  return {
+    width: moderateScale(width),
+    height: moderateScale(height),
+  }
 }
 
 const getSizeStyles = (size: LoaderSizeType) => {
