@@ -1,12 +1,24 @@
+import { useState } from 'react'
 import { View } from 'react-native'
-import { useTranslation } from 'react-i18next'
 import { DrawerActions } from '@react-navigation/native'
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
+import { useTranslation } from 'react-i18next'
+import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
+import { POST_FILTER, POST_FILTER_LABELS } from '@entities/post'
 import { MainScreenProps } from '@shared/navigation'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { HeaderDefault } from '@shared/ui/header/header-default'
+import { TabContainer } from '@shared/ui/tab/tab-container'
+import { TabItem } from '@shared/ui/tab/tab-item'
+import { PostsList } from '@features/post/posts-list'
+import { getStyles } from './main-screen.styles'
 
 export function MainScreen({ navigation }: MainScreenProps) {
+  const [filter, setFilter] = useState<PostFilterType>(POST_FILTER.NEW)
+
   const { t } = useTranslation('common')
+  const bottomTabHeight = useBottomTabBarHeight()
+  const { tabs, posts } = getStyles({ bottomTabHeight })
 
   return (
     <BaseLayout
@@ -17,7 +29,26 @@ export function MainScreen({ navigation }: MainScreenProps) {
         />
       }
     >
-      <View></View>
+      <View style={tabs}>
+        <TabContainer
+          items={Object.values(POST_FILTER)}
+          value={filter}
+          onChange={setFilter}
+          renderItem={(item, { active, onPress }) => (
+            <TabItem
+              key={item}
+              label={POST_FILTER_LABELS[item]}
+              onPress={onPress}
+              active={active}
+            />
+          )}
+        />
+      </View>
+      <PostsList
+        filter={filter}
+        contentContainerStyle={posts}
+        onPostPress={() => {}}
+      />
     </BaseLayout>
   )
 }
