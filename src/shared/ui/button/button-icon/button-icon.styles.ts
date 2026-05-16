@@ -46,7 +46,7 @@ const getIconSize = (variant: ButtonIconVariant) => {
     case 'circleL':
     case 'base':
     default:
-      return 24
+      return 20
   }
 }
 

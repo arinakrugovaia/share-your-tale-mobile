@@ -4,7 +4,7 @@ import { useAppTheme } from '@shared/libs/theme'
 import { isValidUrl } from '@shared/helpers'
 import { getStyles } from './avatar-default.styles'
 
-export type AvatarDefaultSize = 'small' | 'medium' | 'large'
+export type AvatarDefaultSize = 'xSmall' | 'small' | 'medium' | 'large'
 
 type AvatarDefaultProps = {
   uri?: string
