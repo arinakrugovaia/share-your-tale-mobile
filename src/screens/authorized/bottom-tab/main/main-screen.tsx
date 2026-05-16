@@ -5,7 +5,7 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 import { useTranslation } from 'react-i18next'
 import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
 import { POST_FILTER, POST_FILTER_LABELS } from '@entities/post'
-import { MainScreenProps } from '@shared/navigation'
+import { MainScreenProps, ROUTES } from '@shared/navigation'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { HeaderDefault } from '@shared/ui/header/header-default'
 import { TabContainer } from '@shared/ui/tab/tab-container'
@@ -47,7 +47,9 @@ export function MainScreen({ navigation }: MainScreenProps) {
       <PostsList
         filter={filter}
         contentContainerStyle={posts}
-        onPostPress={() => {}}
+        onPostPress={(postId) =>
+          navigation.navigate(ROUTES.AUTHORIZED.POST_DETAILS, { postId })
+        }
       />
     </BaseLayout>
   )

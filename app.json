@@ -7,26 +7,35 @@
     "scheme": "shareyourtaleapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./src/shared/assets/images/logo/logo.png",
     "ios": {
-      "supportsTablet": true
+      "icon": "./src/shared/assets/images/logo/logo.png",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.shareyourtaleapp"
     },
     "android": {
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "adaptiveIcon": {
+        "foregroundImage": "./src/shared/assets/images/logo/logo.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.shareyourtaleapp"
     },
     "web": {
       "output": "single"
     },
     "plugins": [
-      ["expo-splash-screen"],
+      [
+        "expo-splash-screen"
+      ],
       [
         "expo-font",
         {
           "fonts": [
-            "./src/shared/assets/fonts/Outfit-Regular.ttf",
-            "./src/shared/assets/fonts/Outfit-Medium.ttf",
-            "./src/shared/assets/fonts/Outfit-SemiBold.ttf",
-            "./src/shared/assets/fonts/Nokwy-Regular.ttf"
+            "./src/shared/assets/fonts/outfit/Outfit-Regular.ttf",
+            "./src/shared/assets/fonts/outfit/Outfit-Medium.ttf",
+            "./src/shared/assets/fonts/outfit/Outfit-SemiBold.ttf",
+            "./src/shared/assets/fonts/nokwy/Nokwy-Regular.ttf"
           ]
         }
       ],

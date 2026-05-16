@@ -20,7 +20,14 @@ export function HeaderBack({
     <HeaderCore
       style={style}
       showGoBack
-      middleComponent={<AppText text={title} variant="h4Semibold18_24" />}
+      middleComponent={
+        <AppText
+          text={title}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          variant="h4Semibold18_24"
+        />
+      }
       rightComponent={rightComponent}
       onGoBack={onGoBack}
     />

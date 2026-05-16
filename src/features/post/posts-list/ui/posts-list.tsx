@@ -6,6 +6,7 @@ import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/
 import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
 import { useInfinitePosts } from '../model/use-infinite-posts'
 import { useToggleLike } from '../../toggle-like'
+import { useSharePost } from '../../share-post'
 
 type PostsListProps = {
   filter: PostFilterType
@@ -20,6 +21,7 @@ export const PostsList = forwardRef(
   ) => {
     const { posts, loadMore, loading, refresh } = useInfinitePosts(filter)
     const { toggleLike } = useToggleLike()
+    const { sharePost } = useSharePost()
 
     const renderItem = useCallback(
       ({ item }: { item: PostDetailsFragment }) => (
@@ -27,10 +29,10 @@ export const PostsList = forwardRef(
           post={item}
           onCardPress={() => onPostPress(item.id)}
           onLikePress={() => toggleLike(item.id, item.isLiked)}
-          onSharePress={() => {}}
+          onSharePress={() => sharePost(item.id, item.title)}
         />
       ),
-      [onPostPress, toggleLike],
+      [onPostPress, toggleLike, sharePost],
     )
 
     return (
