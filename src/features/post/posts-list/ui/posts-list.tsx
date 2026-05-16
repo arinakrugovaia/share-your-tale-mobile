@@ -5,6 +5,7 @@ import { PostCard, PostFeed } from '@entities/post/ui'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
 import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
 import { useInfinitePosts } from '../model/use-infinite-posts'
+import { useToggleLike } from '../../toggle-like'
 
 type PostsListProps = {
   filter: PostFilterType
@@ -18,12 +19,18 @@ export const PostsList = forwardRef(
     ref: ForwardedRef<FlashListRef<PostDetailsFragment>>,
   ) => {
     const { posts, loadMore, loading, refresh } = useInfinitePosts(filter)
+    const { toggleLike } = useToggleLike()
 
     const renderItem = useCallback(
       ({ item }: { item: PostDetailsFragment }) => (
-        <PostCard post={item} onCardPress={() => onPostPress(item.id)} />
+        <PostCard
+          post={item}
+          onCardPress={() => onPostPress(item.id)}
+          onLikePress={() => toggleLike(item.id, item.isLiked)}
+          onSharePress={() => {}}
+        />
       ),
-      [onPostPress],
+      [onPostPress, toggleLike],
     )
 
     return (
