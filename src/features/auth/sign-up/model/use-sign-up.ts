@@ -4,7 +4,7 @@ import { SignUpDocument } from '@entities/auth/api/mutations/__generated__/sign-
 export const useSignUp = () => {
   const [signUpMutation, state] = useMutation(SignUpDocument)
 
-  const signUp = async (
+  const handleSignUp = async (
     email: string,
     password: string,
     passwordConfirm: string,
@@ -29,7 +29,7 @@ export const useSignUp = () => {
   }
 
   return {
-    signUp,
+    signUp: handleSignUp,
     ...state,
   }
 }

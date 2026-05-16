@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { ROUTES, SignUpScreenProps } from '@shared/navigation'
-import { useAuth } from '@app/providers'
 import { useAppTheme } from '@shared/libs/theme'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { SafeAreaLayout } from '@shared/ui/layout/safe-area-layout'
@@ -11,12 +10,12 @@ import { AppText } from '@shared/ui/text/app-text'
 import { SignUpForm, SignUpFormValues, useSignUp } from '@features/auth'
 import { SignUpSuccess } from './sign-up-success/sign-up-success'
 import { getStyles } from './sign-up-screen.styles'
+import { authService } from '@shared/services'
 
 export function SignUpScreen({ navigation }: SignUpScreenProps) {
   const [successData, setSuccessData] = useState<string | null>(null)
 
   const { signUp } = useSignUp()
-  const { setToken } = useAuth()
 
   const { t } = useTranslation('auth')
   const { theme } = useAppTheme()
@@ -34,8 +33,8 @@ export function SignUpScreen({ navigation }: SignUpScreenProps) {
   if (successData)
     return (
       <SignUpSuccess
-        onContinuePress={() => {
-          setToken(successData)
+        onContinuePress={async () => {
+          await authService.setToken(successData)
         }}
       />
     )

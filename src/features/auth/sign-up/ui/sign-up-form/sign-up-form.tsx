@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Controller, useForm } from 'react-hook-form'
+import { CombinedGraphQLErrors } from '@apollo/client/errors'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useAppTheme } from '@shared/libs/theme'
 import { InputEmail } from '@shared/ui/form/input/input-email'
@@ -43,9 +44,15 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
     try {
       await onSubmit(data)
     } catch (error) {
-      setError('root', {
-        message: error instanceof Error ? error.message : t('unknownError'),
-      })
+      if (CombinedGraphQLErrors.is(error)) {
+        setError('root', {
+          message: t('invalidInput'),
+        })
+      } else {
+        setError('root', {
+          message: error instanceof Error ? error.message : t('unknownError'),
+        })
+      }
     }
   }
 

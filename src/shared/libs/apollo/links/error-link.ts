@@ -3,7 +3,7 @@ import {
   CombinedGraphQLErrors,
   CombinedProtocolErrors,
 } from '@apollo/client/errors'
-import { tokenStorage } from '@shared/storage'
+import { authService } from '@shared/services'
 
 const UNAUTHENTICATED = 'UNAUTHENTICATED'
 
@@ -26,7 +26,7 @@ export const errorLink = new ErrorLink(({ error, operation }) => {
       }
 
       if (code === UNAUTHENTICATED) {
-        tokenStorage.removeToken()
+        authService.logout()
       }
     })
   } else if (CombinedProtocolErrors.is(error)) {
