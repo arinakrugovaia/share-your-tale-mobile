@@ -1,9 +1,16 @@
 import { NavigationContainer } from '@react-navigation/native'
 import { AuthorizedDrawer, Unauthorized } from './stacks'
-import { useAuth } from '@entities/auth'
+import { useEffect } from 'react'
+import { authService } from '@shared/services'
+import { useReactiveVar } from '@apollo/client/react'
+import { accessTokenVar } from '@shared/libs/apollo'
 
 export function RootNavigator() {
-  const { isAuth } = useAuth()
+  useEffect(() => {
+    authService.getToken()
+  }, [])
+
+  const isAuth = useReactiveVar(accessTokenVar)
 
   return (
     <NavigationContainer>
