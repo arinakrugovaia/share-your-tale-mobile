@@ -1,13 +1,13 @@
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { AuthorizedDrawerParamsList, ROUTES } from '@shared/navigation'
 import { AppDrawer } from '@shared/ui/drawer'
+import { useAuth } from '@entities/auth'
 import { Authorized } from './authorized'
-import { useLogout } from '@features/auth'
 
 const Drawer = createDrawerNavigator<AuthorizedDrawerParamsList>()
 
 export function AuthorizedDrawer() {
-  const { logout } = useLogout()
+  const { logout } = useAuth()
 
   return (
     <Drawer.Navigator

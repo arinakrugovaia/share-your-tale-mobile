@@ -1,13 +1,13 @@
-import { useAuth } from '@app/providers'
 import { useMutation } from '@apollo/client/react'
 import { SignInDocument } from '@entities/auth/api/mutations/__generated__/sign-in.mutation.generated'
+import { useAuth } from '@entities/auth'
 
 export const useSignIn = () => {
   const { setToken } = useAuth()
 
   const [signInMutation, state] = useMutation(SignInDocument)
 
-  const signIn = async (email: string, password: string) => {
+  const handleSignIn = async (email: string, password: string) => {
     const { data } = await signInMutation({
       variables: {
         input: {
@@ -28,7 +28,7 @@ export const useSignIn = () => {
   }
 
   return {
-    signIn,
+    signIn: handleSignIn,
     ...state,
   }
 }

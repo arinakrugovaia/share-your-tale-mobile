@@ -3,8 +3,8 @@ import { createContext } from 'react'
 type AuthContextType = {
   token: string | null
   isAuth: boolean
-  setToken: (token: string | null) => void
-  logout: () => void
+  setToken: (token: string | null) => Promise<void>
+  logout: () => Promise<void>
   initLoading: boolean
 }
 

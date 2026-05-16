@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import { useAppTheme } from '@shared/libs/theme'
 import { useTranslation } from 'react-i18next'
+import { moderateScale } from '@shared/libs/styles'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { SafeAreaLayout } from '@shared/ui/layout/safe-area-layout'
 import { TiltedLabelText } from '@shared/ui/text/tilted-label-text'
@@ -26,8 +27,8 @@ export function SignUpSuccess({ onContinuePress }: SignUpSuccessProps) {
 
           <View style={text}>
             <CircleCheckIcon
-              width={18}
-              height={18}
+              width={moderateScale(18)}
+              height={moderateScale(18)}
               color={theme.color.icon.accent}
             />
             <AppText text={t('registerSuccessText')} variant="p5Regular16_22" />

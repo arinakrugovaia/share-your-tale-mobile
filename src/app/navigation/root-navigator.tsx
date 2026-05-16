@@ -1,6 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native'
 import { AuthorizedDrawer, Unauthorized } from './stacks'
-import { useAuth } from '@app/providers'
+import { useAuth } from '@entities/auth'
 
 export function RootNavigator() {
   const { isAuth } = useAuth()

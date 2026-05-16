@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react'
 import { tokenStorage } from '@shared/storage'
-import { AuthContext } from './auth-context'
+import { AuthContext } from '@entities/auth'
+import { apolloClient } from '@shared/libs/apollo'
 
 type AuthProviderProps = {
   children: ReactNode
@@ -32,6 +33,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const logout = async () => {
     await tokenStorage.removeToken()
+    await apolloClient.clearStore()
     setTokenState(null)
   }
 
