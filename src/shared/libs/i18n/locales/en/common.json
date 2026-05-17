@@ -15,5 +15,6 @@
   "oops": "Oops",
   "somethingWrong": "Something went wrong. Please try again",
   "noFavorites": "You haven't added anything to your favorites yet",
-  "noPosts": "You haven't posted any posts yet"
+  "noPosts": "Nothing has been posted yet",
+  "youHaveNoPosts": "You haven't posted any posts yet"
 }

@@ -1,7 +1,9 @@
 import { ForwardedRef, forwardRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { StyleProp, ViewStyle } from 'react-native'
-import { FlashListRef } from '@shopify/flash-list'
-import { PostCard, PostFeed } from '@entities/post/ui'
+import { FlashList, FlashListRef } from '@shopify/flash-list'
+import { PostCard, PostCardSkeleton, PostFeed } from '@entities/post/ui'
+import { FeedbackView } from '@shared/ui/screen-state/feedback-view'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
 import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
 import { useInfinitePosts } from '../model/use-infinite-posts'
@@ -19,7 +21,10 @@ export const PostsList = forwardRef(
     { filter, contentContainerStyle, onPostPress }: PostsListProps,
     ref: ForwardedRef<FlashListRef<PostDetailsFragment>>,
   ) => {
-    const { posts, loadMore, loading, refresh } = useInfinitePosts(filter)
+    const { t } = useTranslation()
+
+    const { posts, loadMore, loading, refresh, error } =
+      useInfinitePosts(filter)
     const { toggleLike } = useToggleLike()
     const { sharePost } = useSharePost()
 
@@ -34,6 +39,35 @@ export const PostsList = forwardRef(
       ),
       [onPostPress, toggleLike, sharePost],
     )
+
+    const isPostsLoading = loading && !posts.length
+    const isPostsEmpty = !loading && !posts.length
+
+    if (error)
+      return (
+        <FeedbackView
+          style={contentContainerStyle}
+          description={t('somethingWrong')}
+        />
+      )
+
+    if (isPostsEmpty)
+      return (
+        <FeedbackView
+          style={contentContainerStyle}
+          description={t('noPosts')}
+        />
+      )
+
+    if (isPostsLoading) {
+      return (
+        <FlashList
+          contentContainerStyle={contentContainerStyle}
+          data={Array.from({ length: 6 })}
+          renderItem={({ index }) => <PostCardSkeleton key={index} />}
+        />
+      )
+    }
 
     return (
       <PostFeed

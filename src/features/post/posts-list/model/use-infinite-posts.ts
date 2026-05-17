@@ -6,7 +6,7 @@ import { PostsDocument } from '@entities/post/api/query/__generated__/posts.quer
 const PAGE_SIZE = 10
 
 export function useInfinitePosts(filter: PostFilterType) {
-  const { data, loading, fetchMore, refetch } = useQuery(PostsDocument, {
+  const { data, loading, fetchMore, refetch, error } = useQuery(PostsDocument, {
     variables: {
       input: {
         type: filter,
@@ -51,6 +51,7 @@ export function useInfinitePosts(filter: PostFilterType) {
 
   return {
     posts,
+    error,
     loading,
     loadMore,
     refresh,

@@ -12,6 +12,8 @@ import { TabContainer } from '@shared/ui/tab/tab-container'
 import { TabItem } from '@shared/ui/tab/tab-item'
 import { PostsList } from '@features/post/posts-list'
 import { getStyles } from './main-screen.styles'
+import { useQuery } from '@apollo/client/react'
+import { UserMeDocument } from '@entities/user/api/query/__generated__/user-me.query.generated'
 
 export function MainScreen({ navigation }: MainScreenProps) {
   const [filter, setFilter] = useState<PostFilterType>(POST_FILTER.NEW)
@@ -20,11 +22,13 @@ export function MainScreen({ navigation }: MainScreenProps) {
   const bottomTabHeight = useBottomTabBarHeight()
   const { tabs, posts } = getStyles({ bottomTabHeight })
 
+  const { data } = useQuery(UserMeDocument)
+
   return (
     <BaseLayout
       header={
         <HeaderDefault
-          title={t('greeting', { name: 'User' })}
+          title={t('greeting', { name: data?.userMe.firstName ?? 'User' })}
           onPressAvatar={() => navigation.dispatch(DrawerActions.openDrawer())}
         />
       }
