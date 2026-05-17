@@ -11,7 +11,7 @@ export const getStyles = ({ bottomTabHeight }: StyleProps) => {
       paddingHorizontal: moderateScale(16),
       paddingVertical: verticalScale(20),
     },
-    posts: {
+    postsStyles: {
       paddingTop: moderateScale(20),
       paddingBottom: moderateScale(bottomTabHeight),
     },
