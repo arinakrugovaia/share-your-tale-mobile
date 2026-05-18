@@ -12,7 +12,7 @@ export const getStyles = ({ bottomTabHeight }: StyleProps) => {
       paddingVertical: verticalScale(20),
     },
     postsStyles: {
-      flex: 1,
+      flexGrow: 1,
       paddingTop: verticalScale(20),
       paddingBottom: verticalScale(bottomTabHeight),
     },

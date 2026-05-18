@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { ButtonCore } from '@shared/ui/button/button-core'
 import { useAppTheme } from '@shared/libs/theme'
 import { useButton } from '../model/use-button'
@@ -19,6 +19,7 @@ type ButtonIconProps = {
   variant?: ButtonIconVariant
   disabled?: boolean
   onPress?: () => void
+  style?: StyleProp<ViewStyle>
 }
 
 export function ButtonIcon({
@@ -27,6 +28,7 @@ export function ButtonIcon({
   variant = 'base',
   disabled = false,
   onPress,
+  style,
 }: ButtonIconProps) {
   const { theme } = useAppTheme()
   const button = useButton({ disabled, onPress })
@@ -48,7 +50,7 @@ export function ButtonIcon({
 
   return (
     <ButtonCore
-      style={rootStyles}
+      style={[rootStyles, style]}
       disabled={button.disabled}
       onPress={button.onPress}
       onPressIn={button.onPressIn}
