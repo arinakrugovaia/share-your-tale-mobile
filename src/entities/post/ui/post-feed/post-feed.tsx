@@ -12,6 +12,7 @@ type PostFeedProps = {
   refreshing?: boolean
   contentContainerStyle?: FlashListProps<PostDetailsFragment>['contentContainerStyle']
   ListEmptyComponent?: FlashListProps<PostDetailsFragment>['ListEmptyComponent']
+  ItemSeparatorComponent?: FlashListProps<PostDetailsFragment>['ItemSeparatorComponent']
 }
 
 export const PostFeed = forwardRef(
@@ -26,6 +27,7 @@ export const PostFeed = forwardRef(
       refreshing = false,
       contentContainerStyle,
       ListEmptyComponent,
+      ItemSeparatorComponent,
     }: PostFeedProps,
     ref: ForwardedRef<FlashListRef<PostDetailsFragment>>,
   ) => {
@@ -40,6 +42,7 @@ export const PostFeed = forwardRef(
         refreshControl={refreshControl}
         refreshing={refreshing}
         onRefresh={onRefresh}
+        ItemSeparatorComponent={ItemSeparatorComponent}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={contentContainerStyle}
         ListEmptyComponent={ListEmptyComponent}

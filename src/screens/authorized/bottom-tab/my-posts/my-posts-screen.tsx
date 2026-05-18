@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useCallback, useRef } from 'react'
+import { Alert } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { FlashListRef } from '@shopify/flash-list'
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
@@ -11,6 +12,7 @@ import { PlusIcon } from '@shared/assets/icons'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
 import { useMyPosts } from '@entities/post'
 import { PostsList } from '@widgets/posts-list'
+import { useDeletePost } from '@features/post/delete-post'
 import { getStyles } from './my-posts-screen.styles'
 
 export function MyPostsScreen({ navigation }: MyPostsScreenProps) {
@@ -22,6 +24,18 @@ export function MyPostsScreen({ navigation }: MyPostsScreenProps) {
   useScrollToTop(listRef)
 
   const { posts, loading, initLoading, error, loadMore, refresh } = useMyPosts()
+  const { deletePost } = useDeletePost()
+
+  const handleDelete = useCallback(
+    async (id: string) => {
+      try {
+        await deletePost(id)
+      } catch {
+        Alert.alert(t('somethingWrong'))
+      }
+    },
+    [deletePost, t],
+  )
 
   return (
     <BaseLayout
@@ -35,6 +49,7 @@ export function MyPostsScreen({ navigation }: MyPostsScreenProps) {
       <PostsList
         ref={listRef}
         posts={posts}
+        onPostDelete={handleDelete}
         error={error}
         loading={loading}
         initLoading={initLoading}

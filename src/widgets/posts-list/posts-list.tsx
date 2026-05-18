@@ -1,8 +1,9 @@
 import { ForwardedRef, forwardRef, useCallback } from 'react'
-import { StyleProp, ViewStyle } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { FlashList, FlashListRef } from '@shopify/flash-list'
 import { PostCard, PostCardSkeleton, PostFeed } from '@entities/post/ui'
 import { FeedbackView } from '@shared/ui/screen-state/feedback-view'
+import { DeletableItem } from '@shared/ui/deletable-item/deletable-item'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
 import { useToggleLike } from '@features/post/toggle-like'
 import { useSharePost } from '@features/post/share-post'
@@ -15,6 +16,7 @@ type PostsListProps = {
   onLoadMore: () => void
   onRefresh: () => void
   onPostPress: (id: string) => void
+  onPostDelete?: (id: string) => void
   errorDescription: string
   emptyDescription: string
   contentContainerStyle?: StyleProp<ViewStyle>
@@ -30,6 +32,7 @@ export const PostsList = forwardRef(
       onLoadMore,
       onRefresh,
       onPostPress,
+      onPostDelete,
       errorDescription,
       emptyDescription,
       contentContainerStyle,
@@ -40,15 +43,27 @@ export const PostsList = forwardRef(
     const { sharePost } = useSharePost()
 
     const renderItem = useCallback(
-      ({ item }: { item: PostDetailsFragment }) => (
-        <PostCard
-          post={item}
-          onCardPress={() => onPostPress(item.id)}
-          onLikePress={() => toggleLike(item.id, item.isLiked)}
-          onSharePress={() => sharePost(item.id, item.title)}
-        />
-      ),
-      [onPostPress, toggleLike, sharePost],
+      ({ item }: { item: PostDetailsFragment }) => {
+        const Card = (
+          <PostCard
+            post={item}
+            onCardPress={() => onPostPress(item.id)}
+            onLikePress={() => toggleLike(item.id, item.isLiked)}
+            onSharePress={() => sharePost(item.id, item.title)}
+          />
+        )
+
+        if (!!onPostDelete) {
+          return (
+            <DeletableItem onDelete={() => onPostDelete(item.id)}>
+              {Card}
+            </DeletableItem>
+          )
+        }
+
+        return Card
+      },
+      [onPostPress, onPostDelete, toggleLike, sharePost],
     )
 
     if (initLoading)
@@ -70,6 +85,7 @@ export const PostsList = forwardRef(
         contentContainerStyle={contentContainerStyle}
         refreshing={loading}
         onRefresh={onRefresh}
+        ItemSeparatorComponent={() => <View style={{ height: 4 }} />}
         ListEmptyComponent={
           error ? (
             <FeedbackView

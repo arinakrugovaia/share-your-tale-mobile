@@ -18,7 +18,6 @@ export const getStyles = ({ theme, isCard }: StyleProps) => {
       paddingHorizontal: isCard ? moderateScale(20) : 0,
       paddingTop: isCard ? verticalScale(24) : 0,
       paddingBottom: isCard ? verticalScale(32) : 0,
-      marginBottom: verticalScale(4),
       backgroundColor: isCard
         ? theme.color.background.secondary
         : 'transparent',
