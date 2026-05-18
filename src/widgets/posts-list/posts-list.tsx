@@ -10,7 +10,7 @@ import { useSharePost } from '@features/post/share-post'
 type PostsListProps = {
   posts: PostDetailsFragment[]
   loading: boolean
-  empty: boolean
+  initLoading: boolean
   error?: unknown
   onLoadMore: () => void
   onRefresh: () => void
@@ -25,7 +25,7 @@ export const PostsList = forwardRef(
     {
       posts,
       loading,
-      empty,
+      initLoading,
       error,
       onLoadMore,
       onRefresh,
@@ -51,23 +51,7 @@ export const PostsList = forwardRef(
       [onPostPress, toggleLike, sharePost],
     )
 
-    if (error)
-      return (
-        <FeedbackView
-          style={contentContainerStyle}
-          description={errorDescription}
-        />
-      )
-
-    if (empty)
-      return (
-        <FeedbackView
-          style={contentContainerStyle}
-          description={emptyDescription}
-        />
-      )
-
-    if (loading) {
+    if (initLoading)
       return (
         <FlashList
           contentContainerStyle={contentContainerStyle}
@@ -75,7 +59,6 @@ export const PostsList = forwardRef(
           renderItem={({ index }) => <PostCardSkeleton key={index} />}
         />
       )
-    }
 
     return (
       <PostFeed
@@ -87,6 +70,19 @@ export const PostsList = forwardRef(
         contentContainerStyle={contentContainerStyle}
         refreshing={loading}
         onRefresh={onRefresh}
+        ListEmptyComponent={
+          error ? (
+            <FeedbackView
+              style={contentContainerStyle}
+              description={errorDescription}
+            />
+          ) : (
+            <FeedbackView
+              style={contentContainerStyle}
+              description={emptyDescription}
+            />
+          )
+        }
       />
     )
   },

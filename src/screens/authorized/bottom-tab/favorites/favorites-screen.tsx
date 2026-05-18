@@ -19,7 +19,8 @@ export function FavoritesScreen({ navigation }: FavoritesScreenProps) {
   const listRef = useRef<FlashListRef<PostDetailsFragment>>(null)
   useScrollToTop(listRef)
 
-  const { posts, loading, error, loadMore, refresh } = useFavoritePosts()
+  const { posts, loading, initLoading, error, loadMore, refresh } =
+    useFavoritePosts()
 
   return (
     <BaseLayout
@@ -34,8 +35,8 @@ export function FavoritesScreen({ navigation }: FavoritesScreenProps) {
         ref={listRef}
         posts={posts}
         error={error}
-        loading={loading && !posts.length}
-        empty={!loading && !posts.length}
+        loading={loading}
+        initLoading={initLoading}
         onLoadMore={loadMore}
         onRefresh={refresh}
         onPostPress={(postId) =>

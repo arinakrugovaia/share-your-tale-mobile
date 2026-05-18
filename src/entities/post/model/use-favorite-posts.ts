@@ -20,6 +20,8 @@ export const useFavoritePosts = () => {
     return data?.favouritePosts?.data ?? []
   }, [data])
 
+  const initLoading = loading && !data
+
   const pageInfo = data?.favouritePosts?.pageInfo
 
   const hasNextPage = Boolean(pageInfo?.afterCursor)
@@ -50,6 +52,7 @@ export const useFavoritePosts = () => {
     posts,
     error,
     loading,
+    initLoading,
     loadMore,
     refresh,
     hasNextPage,

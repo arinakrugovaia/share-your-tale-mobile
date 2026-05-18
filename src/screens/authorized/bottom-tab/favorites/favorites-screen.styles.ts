@@ -8,6 +8,7 @@ type StyleProps = {
 export const getStyles = ({ bottomTabHeight }: StyleProps) => {
   return StyleSheet.create({
     postsStyles: {
+      flex: 1,
       paddingTop: verticalScale(20),
       paddingBottom: verticalScale(bottomTabHeight),
     },
