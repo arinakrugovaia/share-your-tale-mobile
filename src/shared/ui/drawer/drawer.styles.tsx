@@ -1,6 +1,7 @@
-import { APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
 import { StyleSheet } from 'react-native'
 import { EdgeInsets } from 'react-native-safe-area-context'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -12,18 +13,18 @@ export const getStyles = ({ theme, insets }: StyleProps) => {
     root: {
       flex: 1,
       backgroundColor: theme.color.background.primary,
-      paddingHorizontal: APP_SPACING[32],
-      paddingTop: insets.top + APP_SPACING[32],
-      paddingBottom: insets.bottom + APP_SPACING[8],
+      paddingHorizontal: moderateScale(32),
+      paddingTop: insets.top + verticalScale(32),
+      paddingBottom: insets.bottom + verticalScale(8),
     },
     avatarContainer: {
       alignItems: 'flex-start',
-      gap: APP_SPACING[12],
+      gap: moderateScale(12),
     },
     navContainer: {
       alignItems: 'flex-start',
-      gap: APP_SPACING[32],
-      paddingTop: APP_SPACING[60],
+      gap: moderateScale(32),
+      paddingTop: verticalScale(60),
       marginBottom: 'auto',
     },
     themeButton: {

@@ -1,8 +1,5 @@
-import {
-  APP_BORDER_RADIUS,
-  APP_LIGHT_THEME_ID,
-  AppTheme,
-} from '@shared/libs/theme'
+import { APP_LIGHT_THEME_ID, AppTheme } from '@shared/libs/theme'
+import { APP_BORDER_RADIUS, moderateScale } from '@shared/libs/styles'
 import { ButtonIconState, ButtonIconVariant } from './button-icon'
 import { StyleSheet } from 'react-native'
 
@@ -24,7 +21,7 @@ export const getStyles = ({ theme, variant, state }: StyleProps) => {
     rootStyles: commonStyles.root,
     viewStyles: [commonStyles.view, circleStyle],
     iconColor,
-    iconSize,
+    iconSize: moderateScale(iconSize),
   }
 }
 
@@ -98,20 +95,20 @@ const createCircle = (
 ) => {
   return StyleSheet.create({
     initial: {
-      width: size,
-      height: size,
+      width: moderateScale(size),
+      height: moderateScale(size),
       borderRadius: APP_BORDER_RADIUS.full,
       backgroundColor: bg.initial,
     },
     pressed: {
-      width: size,
-      height: size,
+      width: moderateScale(size),
+      height: moderateScale(size),
       borderRadius: APP_BORDER_RADIUS.full,
       backgroundColor: bg.pressed,
     },
     disabled: {
-      width: size,
-      height: size,
+      width: moderateScale(size),
+      height: moderateScale(size),
       borderRadius: APP_BORDER_RADIUS.full,
       backgroundColor: bg.disabled,
     },

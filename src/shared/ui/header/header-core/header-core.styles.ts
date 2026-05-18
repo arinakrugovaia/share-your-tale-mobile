@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { EdgeInsets } from 'react-native-safe-area-context'
-import { APP_SPACING } from '@shared/libs/theme'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 type StyleProps = {
   backgroundColor?: string
@@ -18,11 +18,11 @@ export const getStyles = ({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: APP_SPACING[4],
-      minHeight: 100,
-      paddingTop: insets.top + APP_SPACING[16],
-      paddingBottom: APP_SPACING[16],
-      paddingHorizontal: withHorizontalPadding ? APP_SPACING[16] : 0,
+      gap: moderateScale(4),
+      minHeight: moderateScale(100),
+      paddingTop: insets.top + verticalScale(16),
+      paddingBottom: verticalScale(16),
+      paddingHorizontal: withHorizontalPadding ? moderateScale(16) : 0,
       backgroundColor: backgroundColor ?? 'transparent',
     },
     leftStyles: {
@@ -31,8 +31,8 @@ export const getStyles = ({
     },
     middleStyles: {
       position: 'absolute',
-      left: 80,
-      right: 80,
+      left: moderateScale(80),
+      right: moderateScale(80),
       paddingTop: insets.top,
       alignItems: 'center',
       justifyContent: 'center',

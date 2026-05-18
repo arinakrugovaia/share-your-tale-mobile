@@ -1,6 +1,7 @@
-import { APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
 import { ButtonTextState, ButtonTextVariant } from './button-text'
 import { StyleSheet } from 'react-native'
+import { moderateScale, verticalScale } from '@shared/libs/styles'
 
 type StyleProps = {
   theme: AppTheme
@@ -32,12 +33,12 @@ const commonStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: APP_SPACING[8],
+    gap: moderateScale(8),
   },
   underline: {
     width: '100%',
     height: 1,
-    marginTop: APP_SPACING[4],
+    marginTop: verticalScale(4),
   },
 })
 

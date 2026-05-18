@@ -1,5 +1,7 @@
 {
   "app": "Share your tale",
+  "share": "Share",
+  "yourTale": "Your tale",
   "greeting": "Hello, {{name}}!",
   "tabMain": "Main",
   "tabFavorites": "Favorites",

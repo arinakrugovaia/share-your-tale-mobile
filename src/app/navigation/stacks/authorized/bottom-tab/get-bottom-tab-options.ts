@@ -1,6 +1,7 @@
-import { APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 import { TYPOGRAPHY } from '@shared/libs/typography'
+import { verticalScale } from '@shared/libs/styles'
 
 export const getBottomTabOptions = (
   theme: AppTheme,
@@ -8,7 +9,7 @@ export const getBottomTabOptions = (
   headerShown: false,
   tabBarStyle: {
     position: 'absolute',
-    height: 100,
+    height: verticalScale(100),
     backgroundColor: theme.color.background.primary,
     borderColor: 'transparent',
     elevation: 0,
@@ -17,7 +18,7 @@ export const getBottomTabOptions = (
     ...TYPOGRAPHY.c1Regular12_16,
   },
   tabBarItemStyle: {
-    paddingVertical: APP_SPACING[12],
+    paddingVertical: verticalScale(12),
   },
   tabBarActiveTintColor: theme.color.icon.positive,
   tabBarInactiveTintColor: theme.color.icon.tertiary,

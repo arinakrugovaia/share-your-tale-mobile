@@ -1,8 +1,8 @@
 import { View, Image } from 'react-native'
 import { UserIcon } from '@shared/assets/icons'
 import { useAppTheme } from '@shared/libs/theme'
-import { getStyles } from './avatar-default.styles'
 import { isValidUrl } from '@shared/helpers'
+import { getStyles } from './avatar-default.styles'
 
 export type AvatarDefaultSize = 'small' | 'medium' | 'large'
 

@@ -1,4 +1,4 @@
-import { ROUTES } from '@shared/navigation/routes'
+import { ROUTES } from './routes'
 import { NavigatorScreenParams } from '@react-navigation/core'
 
 export type UnauthorizedStackParamsList = {

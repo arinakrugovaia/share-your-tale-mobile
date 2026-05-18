@@ -1,4 +1,5 @@
-import { APP_BORDER_RADIUS, APP_SPACING, AppTheme } from '@shared/libs/theme'
+import { AppTheme } from '@shared/libs/theme'
+import { APP_BORDER_RADIUS, moderateScale } from '@shared/libs/styles'
 import { StyleSheet } from 'react-native'
 
 type StyleProps = {
@@ -23,12 +24,12 @@ const commonStyles = StyleSheet.create({
   root: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: APP_SPACING[8],
+    gap: moderateScale(8),
   },
 
   checkbox: {
-    width: 20,
-    height: 20,
+    width: moderateScale(20),
+    height: moderateScale(20),
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

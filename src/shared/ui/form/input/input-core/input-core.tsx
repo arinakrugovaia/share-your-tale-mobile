@@ -6,7 +6,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native'
-import { ReactNode } from 'react'
+import { forwardRef, ReactNode } from 'react'
 import { InputState } from '../model/types'
 import { getStyles } from './input-core.styles'
 
@@ -20,31 +20,38 @@ export type InputCoreProps = {
   state: InputState
 } & TextInputProps
 
-export function InputCore({
-  label,
-  helperText,
-  leftSlot,
-  rightSlot,
-  containerStyle,
-  inputStyle,
-  state,
-  ...inputProps
-}: InputCoreProps) {
-  const { leftSlotStyles, rightSlotStyles } = getStyles()
+export const InputCore = forwardRef<TextInput, InputCoreProps>(
+  (
+    {
+      label,
+      helperText,
+      leftSlot,
+      rightSlot,
+      containerStyle,
+      inputStyle,
+      state,
+      ...inputProps
+    },
+    ref,
+  ) => {
+    const { leftSlotStyles, rightSlotStyles, input } = getStyles()
 
-  return (
-    <View>
-      {label}
+    return (
+      <View>
+        {label}
 
-      <View style={containerStyle}>
-        {leftSlot && <View style={leftSlotStyles}>{leftSlot}</View>}
+        <View style={containerStyle}>
+          {leftSlot && <View style={leftSlotStyles}>{leftSlot}</View>}
 
-        <TextInput {...inputProps} style={inputStyle} />
+          <TextInput ref={ref} {...inputProps} style={[input, inputStyle]} />
 
-        {rightSlot && <View style={rightSlotStyles}>{rightSlot}</View>}
+          {rightSlot && <View style={rightSlotStyles}>{rightSlot}</View>}
+        </View>
+
+        {helperText}
       </View>
+    )
+  },
+)
 
-      {helperText}
-    </View>
-  )
-}
+InputCore.displayName = 'InputCore'
