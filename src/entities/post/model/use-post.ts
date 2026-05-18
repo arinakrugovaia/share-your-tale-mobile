@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client/react'
-import { PostDocument } from '@entities/post/api/query/__generated__/post.query.generated'
+import { PostDocument } from '../api/query/__generated__/post.query.generated'
 
 export const usePost = (postId: string) => {
   const { data, loading, error } = useQuery(PostDocument, {

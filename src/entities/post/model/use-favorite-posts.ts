@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { useQuery } from '@apollo/client/react'
-import { FavoritePostsDocument } from '@entities/post/api/query/__generated__/favorite-posts.query.generated'
+import { FavoritePostsDocument } from '../api/query/__generated__/favorite-posts.query.generated'
 import { POST_PAGE_SIZE } from '../constants/post-page'
 
 export const useFavoritePosts = () => {
