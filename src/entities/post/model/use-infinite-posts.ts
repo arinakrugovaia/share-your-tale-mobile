@@ -1,16 +1,15 @@
 import { useCallback, useMemo } from 'react'
 import { useQuery } from '@apollo/client/react'
 import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
-import { PostsDocument } from '@entities/post/api/query/__generated__/posts.query.generated'
-
-const PAGE_SIZE = 10
+import { PostsDocument } from '../api/query/__generated__/posts.query.generated'
+import { POST_PAGE_SIZE } from '../constants/post-page'
 
 export function useInfinitePosts(filter: PostFilterType) {
   const { data, loading, fetchMore, refetch, error } = useQuery(PostsDocument, {
     variables: {
       input: {
         type: filter,
-        limit: PAGE_SIZE,
+        limit: POST_PAGE_SIZE,
         afterCursor: null,
       },
     },
@@ -32,7 +31,7 @@ export function useInfinitePosts(filter: PostFilterType) {
       variables: {
         input: {
           type: filter,
-          limit: PAGE_SIZE,
+          limit: POST_PAGE_SIZE,
           afterCursor: pageInfo?.afterCursor,
         },
       },
@@ -43,7 +42,7 @@ export function useInfinitePosts(filter: PostFilterType) {
     return refetch({
       input: {
         type: filter,
-        limit: PAGE_SIZE,
+        limit: POST_PAGE_SIZE,
         afterCursor: null,
       },
     })

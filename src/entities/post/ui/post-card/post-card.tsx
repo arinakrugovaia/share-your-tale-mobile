@@ -3,10 +3,10 @@ import { View } from 'react-native'
 import { useAppTheme } from '@shared/libs/theme'
 import { dateService } from '@shared/services'
 import { Post } from '@shared/ui/post'
-import { PostFooter } from '@entities/post/ui/post-footer'
-import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
-import { getUserDisplayName } from '@entities/user'
 import { AppText } from '@shared/ui/text/app-text'
+import { PostFooter } from '../post-footer'
+import { PostDetailsFragment } from '../../api/fragments/__generated__/post-details.fragment.generated'
+import { getUserDisplayName } from '@entities/user'
 import { getStyles } from './post-card.styles'
 
 type PostCardProps = {

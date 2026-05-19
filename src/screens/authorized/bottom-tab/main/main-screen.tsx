@@ -13,8 +13,11 @@ import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { HeaderDefault } from '@shared/ui/header/header-default'
 import { TabContainer } from '@shared/ui/tab/tab-container'
 import { TabItem } from '@shared/ui/tab/tab-item'
-import { POST_FILTER, POST_FILTER_LABELS } from '@entities/post'
-import { useInfinitePosts } from '@features/post/posts'
+import {
+  POST_FILTER,
+  POST_FILTER_LABELS,
+  useInfinitePosts,
+} from '@entities/post'
 import { PostsList } from '@widgets/posts-list'
 import { getStyles } from './main-screen.styles'
 
@@ -22,7 +25,6 @@ export function MainScreen({ navigation }: MainScreenProps) {
   const [filter, setFilter] = useState<PostFilterType>(POST_FILTER.NEW)
 
   const listRef = useRef<FlashListRef<PostDetailsFragment>>(null)
-
   useScrollToTop(listRef)
 
   const { t } = useTranslation()

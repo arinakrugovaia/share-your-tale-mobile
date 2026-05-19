@@ -1,6 +1,6 @@
 import { ForwardedRef, forwardRef } from 'react'
 import { FlashList, FlashListProps, FlashListRef } from '@shopify/flash-list'
-import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
+import { PostDetailsFragment } from '../../api/fragments/__generated__/post-details.fragment.generated'
 
 type PostFeedProps = {
   data: PostDetailsFragment[]
