@@ -31,14 +31,13 @@ const getCommonStyles = (theme: AppTheme) => {
     container: {
       flexDirection: 'row',
       alignItems: 'center',
-      height: moderateScale(48),
+      minHeight: moderateScale(48),
       width: '100%',
       borderBottomWidth: 1,
-      marginVertical: verticalScale(2),
     },
 
     input: {
-      height: '100%',
+      paddingVertical: verticalScale(16),
     },
 
     label: {
@@ -57,7 +56,7 @@ const getStateColors = (theme: AppTheme) => {
   return {
     initial: {
       text: theme.color.text.secondary,
-      stroke: isLight ? theme.color.stroke.accent : theme.color.text.secondary,
+      stroke: isLight ? theme.color.stroke.accent : theme.color.stroke.disabled,
       icon: theme.color.text.secondary,
     },
     typing: {

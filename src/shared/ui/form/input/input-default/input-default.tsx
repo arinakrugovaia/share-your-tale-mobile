@@ -89,6 +89,7 @@ export const InputDefault = forwardRef<TextInput, InputDefaultProps>(
         leftSlot={leftSlot?.(iconColor)}
         rightSlot={rightSlot?.(iconColor)}
         editable={!disabled}
+        placeholderTextColor={theme.color.text.secondary}
       />
     )
   },

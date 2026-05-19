@@ -1,1 +1,1 @@
-export * from './isValidUrl'
+export * from './is-valid-url'
