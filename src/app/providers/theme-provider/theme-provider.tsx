@@ -13,7 +13,7 @@ type ThemeProviderProps = {
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [themeId, setThemeId] = useState<AppThemeId | null>(null)
+  const [themeId, setThemeId] = useState<AppThemeId>(APP_LIGHT_THEME_ID)
 
   useEffect(() => {
     const init = async () => {
@@ -31,30 +31,23 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     setThemeId((prev) => {
       if (!prev) return APP_LIGHT_THEME_ID
 
-      return prev === APP_LIGHT_THEME_ID
-        ? APP_DARK_THEME_ID
-        : APP_LIGHT_THEME_ID
+      const nextThemeId =
+        prev === APP_LIGHT_THEME_ID ? APP_DARK_THEME_ID : APP_LIGHT_THEME_ID
+
+      themeStorage.setTheme(nextThemeId)
+
+      return nextThemeId
     })
   }, [])
 
-  useEffect(() => {
-    if (themeId) {
-      themeStorage.setTheme(themeId)
-    }
-  }, [themeId])
-
-  const theme = themeId ? APP_THEMES[themeId] : null
+  const theme = APP_THEMES[themeId]
 
   const value = useMemo(() => {
-    if (!theme) return null
-
     return {
       theme,
       toggleTheme,
     }
   }, [theme, toggleTheme])
-
-  if (!value) return null
 
   return (
     <AppThemeContext.Provider value={value}>
