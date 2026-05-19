@@ -13,6 +13,12 @@ export const useToggleLike = () => {
       variables: {
         input: { id },
       },
+
+      update(cache) {
+        cache.evict({ fieldName: 'favouritePosts' })
+
+        cache.gc()
+      },
     })
   }
 

@@ -6,7 +6,10 @@
   "postPlaceholder": "Enter your post",
   "publish": "Publish",
   "uploadPhoto": "Upload your photo here",
+  "imageRequired": "Image is required",
   "titleRequired": "Title is required",
   "postRequired": "Post is required",
-  "postTooLong": "Post is too long. Maximum length is 500 characters"
+  "unknownError": "Unknown error",
+  "postTooLong": "Post is too long. Maximum length is 500 characters",
+  "postTooShort": "Post is too short. Minimum length is 40 characters"
 }
