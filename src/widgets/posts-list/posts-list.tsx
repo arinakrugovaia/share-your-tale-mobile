@@ -1,10 +1,11 @@
 import { ForwardedRef, forwardRef, useCallback } from 'react'
-import { StyleProp, View, ViewStyle } from 'react-native'
+import { StyleProp, View, ViewStyle, RefreshControl } from 'react-native'
 import { FlashList, FlashListRef } from '@shopify/flash-list'
 import { PostCard, PostCardSkeleton, PostFeed } from '@entities/post/ui'
 import { FeedbackView } from '@shared/ui/screen-state/feedback-view'
 import { DeletableItem } from '@shared/ui/deletable-item/deletable-item'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
+import { useAppTheme } from '@shared/libs/theme'
 import { useToggleLike } from '@features/post/toggle-like'
 import { useSharePost } from '@features/post/share-post'
 
@@ -39,6 +40,8 @@ export const PostsList = forwardRef(
     }: PostsListProps,
     ref: ForwardedRef<FlashListRef<PostDetailsFragment>>,
   ) => {
+    const { theme } = useAppTheme()
+
     const { toggleLike } = useToggleLike()
     const { sharePost } = useSharePost()
 
@@ -83,8 +86,6 @@ export const PostsList = forwardRef(
         keyExtractor={(item) => item.id}
         onEndReached={onLoadMore}
         contentContainerStyle={contentContainerStyle}
-        refreshing={loading}
-        onRefresh={onRefresh}
         ItemSeparatorComponent={() => <View style={{ height: 4 }} />}
         ListEmptyComponent={
           error ? (
@@ -98,6 +99,14 @@ export const PostsList = forwardRef(
               description={emptyDescription}
             />
           )
+        }
+        refreshControl={
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={onRefresh}
+            tintColor={theme.color.icon.secondary}
+            colors={[theme.color.icon.secondary]}
+          />
         }
       />
     )
