@@ -23,6 +23,7 @@ export const getStyles = ({ theme, size }: StyleProps) => {
     imageStyles: {
       width: '100%',
       height: '100%',
+      backgroundColor: theme.color.background.tertiary,
     },
     fallbackRoot: {
       width: moderateScale(currentSize.container),
@@ -40,6 +41,10 @@ export const getStyles = ({ theme, size }: StyleProps) => {
 }
 
 const sizeMap = {
+  xSmall: {
+    container: 24,
+    icon: 16,
+  },
   small: {
     container: 40,
     icon: 24,
