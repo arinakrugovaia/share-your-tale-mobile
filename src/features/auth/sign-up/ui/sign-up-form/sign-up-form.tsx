@@ -72,6 +72,7 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
               }}
               error={!!errors.email?.message}
               helperText={errors.email?.message}
+              placeholder={t('emailPlaceholder')}
             />
           )}
         />
@@ -89,6 +90,7 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
               }}
               error={!!errors.password?.message}
               helperText={errors.password?.message}
+              placeholder={t('passwordPlaceholder')}
             />
           )}
         />
@@ -107,6 +109,7 @@ export function SignUpForm({ onSubmit, onLoginPress }: SignUpFormProps) {
               isConfirm
               error={!!errors.passwordConfirm?.message}
               helperText={errors.passwordConfirm?.message}
+              placeholder={t('confirmPasswordPlaceholder')}
             />
           )}
         />

@@ -23,9 +23,24 @@ export const useDeletePost = () => {
         },
 
         update(cache) {
+          cache.modify({
+            fields: {
+              myPosts(existing, { readField }) {
+                if (!existing) return existing
+
+                return {
+                  ...existing,
+                  data: existing.data.filter(
+                    (postRef: any) => readField('id', postRef) !== id,
+                  ),
+                }
+              },
+            },
+          })
+
           cache.evict({
             id: cache.identify({
-              __typename: 'Post',
+              __typename: 'PostModel',
               id,
             }),
           })

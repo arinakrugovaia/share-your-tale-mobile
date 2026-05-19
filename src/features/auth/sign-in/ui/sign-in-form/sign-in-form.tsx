@@ -64,6 +64,7 @@ export function SignInForm({ onSubmit, onRegisterPress }: SignInFormProps) {
               }}
               error={!!errors.email?.message}
               helperText={errors.email?.message}
+              placeholder={t('emailPlaceholder')}
             />
           )}
         />
@@ -81,6 +82,7 @@ export function SignInForm({ onSubmit, onRegisterPress }: SignInFormProps) {
               }}
               error={!!errors.password?.message}
               helperText={errors.password?.message}
+              placeholder={t('passwordPlaceholder')}
             />
           )}
         />
