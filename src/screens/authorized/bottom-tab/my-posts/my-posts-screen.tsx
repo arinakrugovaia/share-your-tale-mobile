@@ -13,6 +13,7 @@ import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/
 import { useMyPosts } from '@entities/post'
 import { PostsList } from '@widgets/posts-list'
 import { useDeletePost } from '@features/post/delete-post'
+import { useCurrentUser } from '@entities/user'
 import { getStyles } from './my-posts-screen.styles'
 
 export function MyPostsScreen({ navigation }: MyPostsScreenProps) {
@@ -25,6 +26,7 @@ export function MyPostsScreen({ navigation }: MyPostsScreenProps) {
 
   const { posts, loading, initLoading, error, loadMore, refresh } = useMyPosts()
   const { deletePost } = useDeletePost()
+  const { currentUser } = useCurrentUser()
 
   const handleDelete = useCallback(
     async (id: string) => {
@@ -41,6 +43,7 @@ export function MyPostsScreen({ navigation }: MyPostsScreenProps) {
     <BaseLayout
       header={
         <HeaderDefault
+          avatarUri={currentUser?.avatarUrl}
           title={t('tabMyPosts')}
           onPressAvatar={() => navigation.dispatch(DrawerActions.openDrawer())}
         />

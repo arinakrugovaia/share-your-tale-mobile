@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Alert, ScrollView } from 'react-native'
+import { ScrollView } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { EditProfileScreenProps } from '@shared/navigation'

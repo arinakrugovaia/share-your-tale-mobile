@@ -6,7 +6,7 @@ import { Pressable, StyleProp, ViewStyle } from 'react-native'
 type HeaderDefaultProps = {
   title: string
   onPressAvatar: () => void
-  avatarUri?: string
+  avatarUri?: string | null
   style?: StyleProp<ViewStyle>
 }
 
