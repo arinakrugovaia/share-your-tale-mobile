@@ -78,6 +78,15 @@ export const PostsList = forwardRef(
         />
       )
 
+    if (error) {
+      return (
+        <FeedbackView
+          style={contentContainerStyle}
+          description={errorDescription}
+        />
+      )
+    }
+
     return (
       <PostFeed
         ref={ref}
@@ -88,17 +97,10 @@ export const PostsList = forwardRef(
         contentContainerStyle={contentContainerStyle}
         ItemSeparatorComponent={() => <View style={{ height: 4 }} />}
         ListEmptyComponent={
-          error ? (
-            <FeedbackView
-              style={contentContainerStyle}
-              description={errorDescription}
-            />
-          ) : (
-            <FeedbackView
-              style={contentContainerStyle}
-              description={emptyDescription}
-            />
-          )
+          <FeedbackView
+            style={contentContainerStyle}
+            description={emptyDescription}
+          />
         }
         refreshControl={
           <RefreshControl
