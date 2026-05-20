@@ -62,7 +62,16 @@ export function EditProfileForm({
 
   return (
     <View style={root}>
-      <AvatarPicker uri={avatarUri} onPress={openAvatarModal} />
+      <View style={fieldGroup}>
+        <AvatarPicker uri={avatarUri} onPress={openAvatarModal} />
+        {error && (
+          <AppText
+            text={error}
+            variant="p2Medium16_22"
+            color={theme.color.text.negative}
+          />
+        )}
+      </View>
 
       <View style={fieldGroup}>
         <AppText
@@ -252,6 +261,14 @@ export function EditProfileForm({
           )}
         />
       </View>
+
+      {errors.root?.message && (
+        <AppText
+          text={errors.root?.message}
+          variant="p5Regular16_22"
+          color={theme.color.text.negative}
+        />
+      )}
 
       <EditAvatarModal
         visible={isAvatarModalOpen}
