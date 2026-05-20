@@ -67,8 +67,21 @@ const getVariantStyles = (theme: AppTheme) => {
     },
   })
 
+  const danger = StyleSheet.create({
+    initial: {
+      color: theme.color.control.negativeUniversal,
+    },
+    pressed: {
+      color: theme.color.control.negativeUniversal,
+    },
+    disabled: {
+      color: theme.color.control.negativeUniversal,
+    },
+  })
+
   return {
     base,
     accent,
+    danger,
   }
 }

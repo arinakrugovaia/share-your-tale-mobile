@@ -7,12 +7,13 @@ import { AppText } from '@shared/ui/text/app-text'
 import { getStyles } from './input-default.styles'
 
 export type InputDefaultProps = {
-  value: string
-  onChangeText: (text: string) => void
+  value: string | null | undefined
+  onChangeText?: (text: string) => void
   label?: string
   helperText?: string
   error?: boolean
   success?: boolean
+  editable?: boolean
   disabled?: boolean
   rightSlot?: (color: string) => ReactNode
   leftSlot?: (color: string) => ReactNode
@@ -28,6 +29,7 @@ export const InputDefault = forwardRef<TextInput, InputDefaultProps>(
       error = false,
       success = false,
       disabled = false,
+      editable = true,
       rightSlot,
       leftSlot,
       ...inputProps
@@ -88,7 +90,7 @@ export const InputDefault = forwardRef<TextInput, InputDefaultProps>(
         inputStyle={inputStyles}
         leftSlot={leftSlot?.(iconColor)}
         rightSlot={rightSlot?.(iconColor)}
-        editable={!disabled}
+        editable={editable && !disabled}
         placeholderTextColor={theme.color.text.secondary}
       />
     )

@@ -6,7 +6,7 @@ import { AppText } from '@shared/ui/text/app-text'
 import { useAppTheme } from '@shared/libs/theme'
 import { getStyles } from './button-text.styles'
 
-export type ButtonTextVariant = 'base' | 'accent'
+export type ButtonTextVariant = 'base' | 'accent' | 'danger'
 export type ButtonTextSize = 'base' | 'large'
 export type ButtonTextState = 'initial' | 'pressed' | 'disabled'
 
