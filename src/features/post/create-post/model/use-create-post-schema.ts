@@ -5,7 +5,7 @@ export const useCreatePostSchema = () => {
   const { t } = useTranslation('post')
 
   const createPostSchema = z.object({
-    title: z.string().min(1, t('titleRequired')),
+    title: z.string().min(1, t('titleRequired')).max(30, t('titleTooLong')),
     description: z
       .string()
       .min(1, t('postRequired'))

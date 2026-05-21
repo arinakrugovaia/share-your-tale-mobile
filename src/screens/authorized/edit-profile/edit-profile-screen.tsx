@@ -12,9 +12,13 @@ import { useCurrentUser, USER_GENDER } from '@entities/user'
 import {
   EditProfileForm,
   EditProfileFormValues,
+  mapEditDataToInput,
+  useAvatarUpload,
   useEditProfile,
   useEditProfileSchema,
 } from '@features/user/edit-profile'
+import { fileService } from '@shared/services'
+import { FILE_CATEGORY } from '@shared/api/files'
 import { getStyles } from './edit-profile-screen.styles'
 
 export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
@@ -51,15 +55,40 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
     })
   }, [form, currentUser])
 
+  const {
+    selectedAvatarFile,
+    avatarError,
+    isAvatarModalOpen,
+    openAvatarModal,
+    closeAvatarModal,
+    takePhoto,
+    chooseLibrary,
+    deletePhoto,
+  } = useAvatarUpload({ setValue: form.setValue })
+
+  const avatarUrl = form.watch('avatarUrl')
+
   const handleEditProfile = form.handleSubmit(
     async (data: EditProfileFormValues) => {
       try {
-        console.log(data)
-        await editProfile(data)
+        const initialAvatarUrl = currentUser?.avatarUrl
+        let avatarUrl = data.avatarUrl
+
+        if (selectedAvatarFile) {
+          avatarUrl = await fileService.uploadFile(
+            selectedAvatarFile,
+            FILE_CATEGORY.AVATARS,
+          )
+        }
+
+        await editProfile(mapEditDataToInput({ ...data, avatarUrl }))
+
+        if (initialAvatarUrl && initialAvatarUrl !== avatarUrl) {
+          await fileService.deleteFile(initialAvatarUrl, FILE_CATEGORY.AVATARS)
+        }
 
         navigation.goBack()
       } catch (error) {
-        console.log(error)
         form.setError('root', {
           message: error instanceof Error ? error.message : t('somethingWrong'),
         })
@@ -90,11 +119,17 @@ export function EditProfileScreen({ navigation }: EditProfileScreenProps) {
           keyboardShouldPersistTaps="handled"
         >
           <EditProfileForm
+            avatarUrl={avatarUrl}
             control={form.control}
             errors={form.formState.errors}
             clearErrors={form.clearErrors}
-            getValues={form.getValues}
-            setValue={form.setValue}
+            avatarError={avatarError}
+            isAvatarModalOpen={isAvatarModalOpen}
+            closeAvatarModal={closeAvatarModal}
+            openAvatarModal={openAvatarModal}
+            takePhoto={takePhoto}
+            chooseLibrary={chooseLibrary}
+            deletePhoto={deletePhoto}
           />
         </ScrollView>
       </KeyboardAvoidingViewLayout>

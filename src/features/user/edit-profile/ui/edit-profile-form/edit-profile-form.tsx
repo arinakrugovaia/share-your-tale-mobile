@@ -5,8 +5,6 @@ import {
   Controller,
   FieldErrors,
   UseFormClearErrors,
-  UseFormGetValues,
-  UseFormSetValue,
 } from 'react-hook-form'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next'
@@ -21,23 +19,34 @@ import { RadioDefault } from '@shared/ui/form/radio/radio-default'
 import { DatePickerModal } from '../date-picker-modal'
 import { AvatarPicker } from '@shared/ui/avatar/avatar-picker'
 import { EditAvatarModal } from '../edit-avatar-modal'
-import { useAvatarUpload } from '../../model/use-avatar-upload'
 import { getStyles } from './edit-profile-form.styles'
 
 type EditProfileFormProps = {
   control: Control<EditProfileFormValues>
   errors: FieldErrors<EditProfileFormValues>
   clearErrors: UseFormClearErrors<EditProfileFormValues>
-  getValues: UseFormGetValues<EditProfileFormValues>
-  setValue: UseFormSetValue<EditProfileFormValues>
+  isAvatarModalOpen: boolean
+  avatarUrl?: string
+  avatarError?: string | null
+  openAvatarModal: () => void
+  closeAvatarModal: () => void
+  takePhoto: () => void
+  chooseLibrary: () => void
+  deletePhoto: () => void
 }
 
 export function EditProfileForm({
   control,
   errors,
   clearErrors,
-  getValues,
-  setValue,
+  isAvatarModalOpen,
+  avatarUrl,
+  avatarError,
+  openAvatarModal,
+  closeAvatarModal,
+  takePhoto,
+  chooseLibrary,
+  deletePhoto,
 }: EditProfileFormProps) {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false)
 
@@ -46,27 +55,14 @@ export function EditProfileForm({
   const insets = useSafeAreaInsets()
   const { root, fieldGroup, radioGroup } = getStyles({ insets })
 
-  const {
-    avatarUri,
-    openAvatarModal,
-    closeAvatarModal,
-    isAvatarModalOpen,
-    takePhoto,
-    deleteAvatar,
-    chooseFromLibrary,
-    error,
-  } = useAvatarUpload({
-    getValues,
-    setValue,
-  })
-
   return (
     <View style={root}>
       <View style={fieldGroup}>
-        <AvatarPicker uri={avatarUri} onPress={openAvatarModal} />
-        {error && (
+        <AvatarPicker uri={avatarUrl} onPress={openAvatarModal} />
+
+        {avatarError && (
           <AppText
-            text={error}
+            text={avatarError}
             variant="p2Medium16_22"
             color={theme.color.text.negative}
           />
@@ -273,8 +269,8 @@ export function EditProfileForm({
       <EditAvatarModal
         visible={isAvatarModalOpen}
         onTakePhoto={takePhoto}
-        onChooseLibrary={chooseFromLibrary}
-        onDeletePhoto={deleteAvatar}
+        onChooseLibrary={chooseLibrary}
+        onDeletePhoto={deletePhoto}
         onCancel={closeAvatarModal}
       />
     </View>

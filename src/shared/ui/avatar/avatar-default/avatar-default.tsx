@@ -1,7 +1,6 @@
 import { View, Image } from 'react-native'
 import { UserIcon } from '@shared/assets/icons'
 import { useAppTheme } from '@shared/libs/theme'
-import { isValidUrl } from '@shared/helpers'
 import { getStyles } from './avatar-default.styles'
 
 export type AvatarDefaultSize = 'xSmall' | 'small' | 'medium' | 'large'
@@ -18,7 +17,7 @@ export function AvatarDefault({ uri, size = 'medium' }: AvatarDefaultProps) {
     size,
   })
 
-  const hasImage = isValidUrl(uri)
+  const hasImage = Boolean(uri)
 
   const fallback = (
     <View style={fallbackRoot}>

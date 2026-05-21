@@ -1,4 +1,4 @@
-import { apiClient } from '@shared/api'
+import { apiClient } from '../client'
 import { FileCategory } from './types'
 
 export const getSignedUrl = async (
