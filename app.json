@@ -9,13 +9,16 @@
     "newArchEnabled": true,
     "icon": "./src/shared/assets/images/logo/logo.png",
     "ios": {
-      "icon": "./src/shared/assets/images/logo/logo.png",
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.shareyourtaleapp"
+      "bundleIdentifier": "com.anonymous.shareyourtaleapp",
+      "infoPlist": {
+        "NSCameraUsageDescription": "We use your camera to let you take a profile photo.",
+        "NSPhotoLibraryUsageDescription": "We use your photo library to let you choose a profile picture."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./src/shared/assets/images/logo/logo.png",
+        "foregroundImage": "./src/shared/assets/images/logo/logo-android.png",
         "backgroundColor": "#FFFFFF"
       },
       "predictiveBackGestureEnabled": false,
@@ -25,7 +28,14 @@
       "output": "single"
     },
     "plugins": [
-      ["expo-splash-screen"],
+      [
+        "react-native-bootsplash",
+        {
+          "logo": "./src/shared/assets/images/logo/logo.png",
+          "logoWidth": 120,
+          "background": "#FFFFFF"
+        }
+      ],
       [
         "expo-font",
         {
