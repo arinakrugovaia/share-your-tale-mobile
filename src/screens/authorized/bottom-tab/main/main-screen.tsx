@@ -38,7 +38,8 @@ export function MainScreen({ navigation }: MainScreenProps) {
     <BaseLayout
       header={
         <HeaderDefault
-          title={t('greeting', { name: currentUser?.firstName ?? 'User' })}
+          avatarUri={currentUser?.avatarUrl}
+          title={t('greeting', { name: currentUser?.firstName ?? t('user') })}
           onPressAvatar={() => navigation.dispatch(DrawerActions.openDrawer())}
         />
       }

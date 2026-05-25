@@ -5,7 +5,7 @@ import { getStyles } from './radio-default.styles'
 
 type RadioDefaultProps<T extends string> = {
   value: T
-  selectedValue: T
+  selectedValue: T | undefined
   onChange: (val: T) => void
   label?: string
   disabled?: boolean

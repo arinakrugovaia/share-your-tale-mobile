@@ -10,9 +10,18 @@ import { ExitIcon, MoonIcon, SunIcon, UserIcon } from '@shared/assets/icons'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { getStyles } from './drawer.styles'
 
-type AppDrawerProps = DrawerContentComponentProps & { onLogout: () => void }
+type AppDrawerProps = {
+  userAvatarUrl?: string | null
+  username?: string | null
+  onLogout: () => void
+} & DrawerContentComponentProps
 
-export function AppDrawer({ navigation, onLogout }: AppDrawerProps) {
+export function AppDrawer({
+  navigation,
+  userAvatarUrl,
+  username,
+  onLogout,
+}: AppDrawerProps) {
   const { t } = useTranslation('common')
   const { theme, toggleTheme } = useAppTheme()
   const insets = useSafeAreaInsets()
@@ -27,9 +36,9 @@ export function AppDrawer({ navigation, onLogout }: AppDrawerProps) {
   return (
     <View style={root}>
       <View style={avatarContainer}>
-        <AvatarDefault uri={''} size="medium" />
+        <AvatarDefault uri={userAvatarUrl} size="medium" />
         <AppText
-          text="User"
+          text={username ?? t('user')}
           variant="h3SemiBold20_26"
           color={theme.color.text.primary}
         />

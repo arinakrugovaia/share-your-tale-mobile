@@ -7,6 +7,7 @@ import { FavoritesScreenProps, ROUTES } from '@shared/navigation'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { HeaderDefault } from '@shared/ui/header/header-default'
 import { useFavoritePosts } from '@entities/post'
+import { useCurrentUser } from '@entities/user'
 import { PostsList } from '@widgets/posts-list'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
 import { getStyles } from './favorites-screen.styles'
@@ -21,11 +22,13 @@ export function FavoritesScreen({ navigation }: FavoritesScreenProps) {
 
   const { posts, loading, initLoading, error, loadMore, refresh } =
     useFavoritePosts()
+  const { currentUser } = useCurrentUser()
 
   return (
     <BaseLayout
       header={
         <HeaderDefault
+          avatarUri={currentUser?.avatarUrl}
           title={t('tabFavorites')}
           onPressAvatar={() => navigation.dispatch(DrawerActions.openDrawer())}
         />

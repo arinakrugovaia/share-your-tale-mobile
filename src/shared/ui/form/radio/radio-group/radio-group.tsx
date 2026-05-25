@@ -3,7 +3,7 @@ import { StyleProp, View, ViewStyle } from 'react-native'
 
 type RadioGroupProps<T extends string> = {
   items: T[]
-  value: T
+  value: T | undefined
   onChange: (val: T) => void
   renderItem: (
     item: T,

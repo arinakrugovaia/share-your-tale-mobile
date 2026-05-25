@@ -10,6 +10,7 @@ export const getStyles = ({ theme }: StyleProps) => {
   return StyleSheet.create({
     rootStyles: {
       position: 'relative',
+      alignSelf: 'center',
     },
     wrapperStyles: {
       position: 'absolute',

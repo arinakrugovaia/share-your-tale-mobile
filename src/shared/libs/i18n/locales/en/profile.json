@@ -19,12 +19,17 @@
   "firstNamePlaceholder": "Enter your first name",
   "lastName": "Last Name",
   "lastNamePlaceholder": "Enter your last name",
-  "surname": "Surname",
-  "surnamePlaceholder": "Enter your surname",
+  "middleName": "Middle Name",
+  "middleNamePlaceholder": "Enter your middle name",
   "email": "Email",
   "emailPlaceholder": "example@example.com",
   "phone": "Phone",
   "phonePlaceholder": "Enter your phone number",
   "country": "Country",
-  "countryPlaceholder": "Enter your country"
+  "countryPlaceholder": "Enter your country",
+  "invalidEmail": "Enter correct e-mail",
+  "emailRequired": "Email is required",
+  "invalidPhone": "Invalid phone number",
+  "avatarDeleteError": "Unable to delete avatar",
+  "avatarUploadError": "Failed to upload avatar"
 }
