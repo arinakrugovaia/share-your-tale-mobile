@@ -5,10 +5,9 @@ import { FlashListRef } from '@shopify/flash-list'
 import { DrawerActions, useScrollToTop } from '@react-navigation/native'
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 import { MainScreenProps, ROUTES } from '@shared/navigation'
-import { useQuery } from '@apollo/client/react'
 import { PostFilterType } from '@shared/libs/apollo/__generated__/schema-types'
-import { UserMeDocument } from '@entities/user/api/query/__generated__/user-me.query.generated'
 import { PostDetailsFragment } from '@entities/post/api/fragments/__generated__/post-details.fragment.generated'
+import { useCurrentUser } from '@entities/user'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { HeaderDefault } from '@shared/ui/header/header-default'
 import { TabContainer } from '@shared/ui/tab/tab-container'
@@ -31,15 +30,15 @@ export function MainScreen({ navigation }: MainScreenProps) {
   const bottomTabHeight = useBottomTabBarHeight()
   const { tabs, postsStyles } = getStyles({ bottomTabHeight })
 
-  const { posts, loadMore, loading, refresh, error } = useInfinitePosts(filter)
-
-  const { data } = useQuery(UserMeDocument)
+  const { posts, loadMore, loading, initLoading, refresh, error } =
+    useInfinitePosts(filter)
+  const { currentUser } = useCurrentUser()
 
   return (
     <BaseLayout
       header={
         <HeaderDefault
-          title={t('greeting', { name: data?.userMe.firstName ?? 'User' })}
+          title={t('greeting', { name: currentUser?.firstName ?? 'User' })}
           onPressAvatar={() => navigation.dispatch(DrawerActions.openDrawer())}
         />
       }
@@ -64,8 +63,8 @@ export function MainScreen({ navigation }: MainScreenProps) {
         key={filter}
         posts={posts}
         error={error}
-        loading={loading && !posts.length}
-        empty={!loading && !posts.length}
+        loading={loading}
+        initLoading={initLoading}
         onLoadMore={loadMore}
         onRefresh={refresh}
         emptyDescription={t('noPosts')}

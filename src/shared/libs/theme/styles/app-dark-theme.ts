@@ -1,5 +1,5 @@
-import { AppColorTheme } from '@shared/libs/theme/types'
-import { APP_COLOR } from '@shared/libs/theme/tokens'
+import { AppColorTheme } from '../types'
+import { APP_COLOR } from '../tokens'
 
 export const APP_DARK_COLOR_THEME: AppColorTheme = {
   background: {

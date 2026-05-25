@@ -1,7 +1,7 @@
 query MyPosts($input: FindMyPostsRequest!) {
   myPosts(input: $input) {
     data {
-      ...Post
+      ...PostDetails
     }
     pageInfo {
       afterCursor

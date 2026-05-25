@@ -27,23 +27,27 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     init()
   }, [])
 
-  const toggleTheme = useCallback(async () => {
-    const nextId =
-      themeId === APP_LIGHT_THEME_ID ? APP_DARK_THEME_ID : APP_LIGHT_THEME_ID
+  const toggleTheme = useCallback(() => {
+    setThemeId((prev) => {
+      if (!prev) return APP_LIGHT_THEME_ID
 
-    setThemeId(nextId)
-    await themeStorage.setTheme(nextId)
-  }, [themeId])
+      const nextThemeId =
+        prev === APP_LIGHT_THEME_ID ? APP_DARK_THEME_ID : APP_LIGHT_THEME_ID
+
+      themeStorage.setTheme(nextThemeId)
+
+      return nextThemeId
+    })
+  }, [])
 
   const theme = APP_THEMES[themeId]
 
-  const value = useMemo(
-    () => ({
+  const value = useMemo(() => {
+    return {
       theme,
       toggleTheme,
-    }),
-    [theme],
-  )
+    }
+  }, [theme, toggleTheme])
 
   return (
     <AppThemeContext.Provider value={value}>

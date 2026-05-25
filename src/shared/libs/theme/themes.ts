@@ -1,8 +1,5 @@
-import { AppTheme, AppThemeId } from '@shared/libs/theme/types'
-import {
-  APP_DARK_COLOR_THEME,
-  APP_LIGHT_COLOR_THEME,
-} from '@shared/libs/theme/styles'
+import { AppTheme, AppThemeId } from './types'
+import { APP_DARK_COLOR_THEME, APP_LIGHT_COLOR_THEME } from './styles'
 
 export const APP_LIGHT_THEME_ID: AppThemeId = 'app-light-theme'
 

@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { AppThemeContext } from '@shared/libs/theme/contexts'
+import { AppThemeContext } from '../contexts'
 
 export const useAppTheme = () => {
   const context = useContext(AppThemeContext)

@@ -20,6 +20,8 @@ export function useInfinitePosts(filter: PostFilterType) {
     return data?.posts?.data ?? []
   }, [data])
 
+  const initLoading = loading && !data
+
   const pageInfo = data?.posts?.pageInfo
 
   const hasNextPage = Boolean(pageInfo?.afterCursor)
@@ -52,6 +54,7 @@ export function useInfinitePosts(filter: PostFilterType) {
     posts,
     error,
     loading,
+    initLoading,
     loadMore,
     refresh,
     hasNextPage,

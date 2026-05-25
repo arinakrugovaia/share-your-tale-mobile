@@ -1,5 +1,5 @@
 import { ScrollView } from 'react-native'
-import { PostDetailsScreenProps } from '@shared/navigation'
+import { PostDetailsScreenProps, ROUTES } from '@shared/navigation'
 import { useTranslation } from 'react-i18next'
 import { BaseLayout } from '@shared/ui/layout/base-layout'
 import { HeaderBack } from '@shared/ui/header/header-back'
@@ -30,7 +30,16 @@ export function PostDetailsScreen({
       header={
         <HeaderBack
           title={post?.title ?? 'Post'}
-          onGoBack={() => navigation.goBack()}
+          onGoBack={() => {
+            if (navigation.canGoBack()) {
+              navigation.goBack()
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: ROUTES.AUTHORIZED.BOTTOM_TAB }],
+              })
+            }
+          }}
         />
       }
       overlay={error && <FeedbackView description={t('somethingWrong')} />}

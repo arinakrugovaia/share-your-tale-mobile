@@ -13,7 +13,6 @@ const slotStyles = StyleSheet.create({
   leftSlot: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: '100%',
     width: moderateScale(40),
     paddingRight: moderateScale(12),
   },
@@ -21,7 +20,6 @@ const slotStyles = StyleSheet.create({
   rightSlot: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: '100%',
     width: moderateScale(40),
     paddingLeft: moderateScale(12),
   },
