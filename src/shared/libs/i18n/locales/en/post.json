@@ -11,6 +11,7 @@
   "postRequired": "Post is required",
   "unknownError": "Unknown error",
   "titleTooLong": "Title is too long. Maximum length is 30 characters",
+  "titleTooShort": "Title is too short. Minimum length is 5 characters",
   "postTooLong": "Post is too long. Maximum length is 500 characters",
   "postTooShort": "Post is too short. Minimum length is 40 characters"
 }
