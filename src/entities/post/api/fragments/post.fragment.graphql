@@ -1,0 +1,10 @@
+fragment Post on PostModel {
+  id
+  title
+  description
+  mediaUrl
+  createdAt
+  updatedAt
+  likesCount
+  isLiked
+}

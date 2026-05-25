@@ -1,0 +1,5 @@
+mutation EditPost($input: EditPostRequest!) {
+  postEdit(input: $input) {
+    ...Post
+  }
+}

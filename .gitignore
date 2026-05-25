@@ -45,3 +45,6 @@ app-example
 # IDEs
 .idea
 .vscode
+
+# generated graphql folders
+**/__generated__

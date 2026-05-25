@@ -10,7 +10,9 @@
       "@screens/*": ["screens/*"],
       "@shared/*": ["shared/*"],
       "@widgets/*": ["widgets/*"]
-    }
+    },
+    "resolveJsonModule": true,
+    "skipLibCheck": true
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["src"]
 }
